@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Mirza:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-urdu: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-urdu-heading: 'Mirza', 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', serif;
+}
+
+html,
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-urdu);
+  background-color: #f0f6f2;
+  color: #111827;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nastaliq-heading {
+  font-family: var(--font-urdu-heading);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f9f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d5f3e;
+  border-radius: 4px;
+}

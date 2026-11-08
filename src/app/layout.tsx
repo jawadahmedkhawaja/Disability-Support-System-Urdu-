@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین | معاون آلات و عطیات سسٹم",
+  description:
+    "معذور افراد کے لیے مفت معاون آلات کی فراہمی اور عطیات کا مربوط نظام — حکومت آزاد جموں و کشمیر",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ur" dir="rtl">
+      <body className="min-h-screen bg-[#f4f8f5] text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white">
+        {children}
+      </body>
+    </html>
+  );
+}
