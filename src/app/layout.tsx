@@ -14,7 +14,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ur" dir="rtl">
-      <body className="min-h-screen bg-[#f4f8f5] text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/jameel-noori-nastaliq-kasheeda@1.1.0/jameel-noori-nastaliq-kasheeda.min.css"
+        />
+      </head>
+      <body className="min-h-screen bg-[#f4f8f5] text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white font-urdu">
         {children}
       </body>
     </html>

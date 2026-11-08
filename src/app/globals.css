@@ -1,12 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Mirza:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'),
+       local('JameelNooriNastaleeq'),
+       local('Jameel Noori Nastaleeq Regular'),
+       url('https://cdn.jsdelivr.net/gh/abid-mujtaba/ttf-jameel-noori-nastaleeq@master/Jameel%20Noori%20Nastaleeq.ttf') format('truetype'),
+       url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/AlviLahoriNastaleeq.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --font-urdu: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --font-urdu-heading: 'Mirza', 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', serif;
+  --font-urdu: 'Jameel Noori Nastaleeq', 'Jameel-Noori', 'JameelNooriNastaleeq', 'Gulzar', 'Noto Nastaliq Urdu', serif;
+  --font-urdu-heading: 'Jameel Noori Nastaleeq', 'Jameel-Noori', 'Jameel Noori Nastaleeq Kasheeda', 'Gulzar', 'Noto Nastaliq Urdu', serif;
 }
 
 html,
@@ -16,13 +29,21 @@ body {
   font-family: var(--font-urdu);
   background-color: #f0f6f2;
   color: #111827;
-  line-height: 1.75;
+  line-height: 1.95;
+  word-spacing: 1px;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-urdu);
 }
 
 .nastaliq-heading {
   font-family: var(--font-urdu-heading);
-  line-height: 1.45;
+  line-height: 1.65;
   letter-spacing: 0;
 }
 
