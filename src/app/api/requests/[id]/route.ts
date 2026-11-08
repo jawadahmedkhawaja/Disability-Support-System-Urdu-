@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getCurrentUser();
@@ -12,7 +12,8 @@ export async function PATCH(
       return NextResponse.json({ error: "لاگ ان ہونا ضروری ہے۔" }, { status: 401 });
     }
 
-    const requestId = Number(params.id);
+    const { id } = await params;
+    const requestId = Number(id);
     const body = await req.json();
     const { status, notes } = body;
 

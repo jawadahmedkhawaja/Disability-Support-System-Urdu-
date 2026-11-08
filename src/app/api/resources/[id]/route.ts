@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getCurrentUser();
@@ -15,7 +15,8 @@ export async function PATCH(
       );
     }
 
-    const resourceId = Number(params.id);
+    const { id } = await params;
+    const resourceId = Number(id);
     const body = await req.json();
     const { quantity_available, resource_name } = body;
 
