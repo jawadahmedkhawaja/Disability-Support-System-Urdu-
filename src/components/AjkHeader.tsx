@@ -182,6 +182,17 @@ export function AjkHeader({
 
         {/* Official AJ&K Banner Content */}
         <div className="relative z-10 max-w-7xl mx-auto text-center py-8 px-4">
+          <div className="flex justify-center mb-4">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-3 shadow-xl border-4 border-[#d4c34a] flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/disability-support-icon.png"
+                alt="معذور افراد کی معاونت کا نشان"
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
+
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-5 py-1 rounded-full mb-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#d4c34a]" />
             <p className="text-xl sm:text-2xl font-bold tracking-wide nastaliq-heading text-[#fcfbe9]">

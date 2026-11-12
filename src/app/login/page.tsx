@@ -305,7 +305,15 @@ export default function LoginPage() {
       <AjkHeader user={null} />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-8 mt-10 space-y-8">
-        <div className="bg-white/90 backdrop-blur rounded-2xl border border-[#cfe8d6] px-6 py-4 shadow-sm text-center">
+        <div className="bg-white/90 backdrop-blur rounded-2xl border border-[#cfe8d6] px-6 py-4 shadow-sm flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#f1f9f4] border border-[#cfe8d6] p-2 shrink-0 flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/disability-support-icon.png"
+              alt="معاونت آئیکن"
+              className="w-full h-full object-contain"
+            />
+          </div>
           <p className="text-gray-800 text-lg sm:text-xl font-medium">
             محکمہ سماجی بہبود حکومت آزاد جموں و کشمیر کی جانب سے معذور افراد کے لیے مفت معاون آلات اور عطیات کے پورٹل میں خوش آمدید۔
           </p>

@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین | معاون آلات و عطیات سسٹم",
   description:
     "معذور افراد کے لیے مفت معاون آلات کی فراہمی اور عطیات کا مربوط نظام — حکومت آزاد جموں و کشمیر",
+  icons: {
+    icon: "/disability-support-icon.png",
+    shortcut: "/disability-support-icon.png",
+    apple: "/disability-support-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -15,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="ur" dir="rtl">
       <head>
+        <link rel="icon" href="/disability-support-icon.png" type="image/png" />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.min.css"
