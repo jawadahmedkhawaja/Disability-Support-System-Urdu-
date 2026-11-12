@@ -1,146 +1,525 @@
-# SRS — Disability Support and Resource Donation System
+# Disability Support and Resource Donation System
+### حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
+*(معذور افراد کے لیے مفت معاون آلات کی فراہمی اور عطیات کا مربوط نظام)*
 
-Software Requirements Specification · Version 1.1 · Revised draft
+A full-stack, Right-to-Left (RTL) Urdu web application developed for the **Department of Social Welfare & Women Development, Government of Azad Jammu & Kashmir (AJ&K)**. The platform connects persons with disabilities requiring assistive devices with donors who contribute physical equipment or monetary funds, ensuring transparent verification, real-time inventory control, donor-to-beneficiary traceability, and automated notifications.
 
-## 1. Introduction
+---
+
+## 1. Project Overview
 
 ### 1.1 Purpose
+Persons with disabilities across the districts of Azad Jammu & Kashmir require timely access to essential assistive devices (such as electric and manual wheelchairs, tricycles, mobility walkers, crutches, hearing aids, white canes, and sewing machines for livelihood support). This system replaces manual, paper-bound workflows with a centralized digital portal supporting three primary stakeholders: **Beneficiaries (`مستحق افراد`)**, **Donors (`عطیہ دہندگان`)**, and **Administrators (`ایڈمنسٹریٹر`)**.
 
-The purpose of the Disability Support and Resource Donation System is to connect persons with disabilities who require assistance with donors who can contribute physical resources or monetary support. The system provides a structured process for beneficiary registration, document verification, donation management, resource requests, allocation, and collection notifications.
+### 1.2 Key Highlights & Features
+- **Public Landing Portal (`/`)**: Showcases the official AJ&K Social Welfare banner, all 8 assistive resource categories, official eligibility criteria (`اہم شرائط اور اہلیت`), and direct prompts to log in or register when clicking any listed resource.
+- **Authentic Urdu Typography (RTL)**: Styled in Right-to-Left layout using **Jameel Noori Nastaleeq** and an official green-and-gold government color palette.
+- **Visual Document Verification**: Beneficiaries upload photos (`JPG`, `PNG`, `WEBP`) of their Social Welfare Disability Certificate and CNIC / Form-B directly from their dashboard. Administrators inspect these documents in a full-screen lightbox before approving or rejecting verification.
+- **One-Click Resource Request**: Clicking any assistive device card on the Beneficiary Dashboard navigates directly to the request form (`/beneficiary/request?resource_id=...`) with that item pre-selected.
+- **Donor-to-Beneficiary Traceability**: Donors can contribute physical resources or monetary funds (`PKR`) and track exactly which verified beneficiaries received assistive devices linked to their contributions.
+- **Inventory Integrity & Return Lifecycle**: Prevents over-allocation when `quantity_available` is insufficient, automatically increments stock when physical donations are accepted or procured from monetary funds, and handles returned items (`reusable`, `damaged`, `lost`) by restoring `reusable` stock automatically.
+- **Automated In-App & SMS-Style Notifications**: Sends real-time Urdu alerts for account verification decisions, donation reviews, request approvals/rejections, resource issuance/collection instructions, and return confirmations.
+- **Multi-Layer Input Validation & Security**: Enforces both client-side and server-side validations on Login (`/login`) and Signup (`/signup`), coupled with `bcryptjs` password hashing and HTTP-only `jose` JWT session cookies (`ajk_sw_token`).
 
-### 1.2 Scope
+---
 
-The system is a web-based platform supporting three primary roles: beneficiaries, donors, and administrators.
+## 2. Technology Stack
 
-The system will manage eligibility verification, resource availability, donation records, allocation decisions, and SMS notifications. It will make the availability of resources visible to users and prevent allocation beyond the recorded available inventory.
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Frontend Framework** | Next.js 16 (App Router), React 18 | Server & Client Components, role-based routing, responsive RTL Urdu interface |
+| **Language** | TypeScript 5.6 | End-to-end static type safety across UI components, API handlers, and database models |
+| **Styling & UI** | Tailwind CSS 3.4, Lucide Icons, Custom SVGs | Official AJ&K green-and-gold government theme, custom assistive device icons, Jameel Noori Nastaleeq font |
+| **Backend API** | Next.js Route Handlers (`/api/*`) | RESTful JSON endpoints for authentication, dashboard aggregation, verifications, donations, requests, issues, and notifications |
+| **Database & ORM** | SQLite + Prisma ORM 5.22 | Relational data modeling, foreign-key integrity, and serverless `/tmp/dev.db` auto-initialization & seeding |
+| **Authentication & Security** | `jose` (HS256 JWT) + `bcryptjs` | HTTP-only cookie sessions (`ajk_sw_token`), password hashing, and Role-Based Access Control (RBAC) |
 
-### 1.3 Objectives
+---
 
-1. Provide a centralized platform for requesting disability support resources.
-2. Verify beneficiary documentation before restricted assistance is allocated.
-3. Allow donors to contribute resources or money.
-4. Maintain accurate resource inventory and allocation records.
-5. Notify beneficiaries when their allocated resources are ready for collection.
-6. Improve transparency and accountability in resource distribution.
+## 3. Stakeholders & User Roles
 
-## 2. Stakeholders and User Roles
+| Role | Urdu Title | Key Responsibilities & Portal Access |
+| :--- | :--- | :--- |
+| **Beneficiary** (`beneficiary`) | مستحق فرد | Registers via `/signup`, uploads Disability Certificate & CNIC/Form-B images for verification, views live stock across 8 assistive device categories, submits resource requests (`/beneficiary` & `/beneficiary/request`), and receives collection notifications. |
+| **Donor** (`donor`) | عطیہ دہندہ | Registers via `/signup`, submits physical resource donations or monetary contributions (`PKR`), tracks review status, and views exact beneficiary allocations funded by their donations (`/donate` & `/donate/submit`). |
+| **Administrator** (`admin`) | ایڈمنسٹریٹر | Logs in via `/login`, inspects uploaded beneficiary verification documents in a lightbox, approves/rejects verifications and resource requests, accepts donations or procures stock from monetary funds, issues assistive devices linked to donor contributions, records returned items, and manages the resource catalog (`/admin`). |
 
-| Role          | Responsibilities                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Beneficiary   | Registers, submits verification documents, requests assistance, and receives collection notifications.                |
-| Donor         | Contributes physical resources or monetary donations and views the status of their contributions.                     |
-| Administrator | Verifies documents, manages resources and donations, reviews requests, approves allocations, and confirms collection. |
+---
 
-## 3. Functional Requirements
+## 4. Assistive Resource Catalog
 
-| ID      | Requirement                                                                                                                                                |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D-FR-01 | The system shall allow beneficiaries to register and manage their profiles.                                                                                |
-| D-FR-02 | The system shall allow beneficiaries to submit the documents required for verification.                                                                    |
-| D-FR-03 | The system shall display the beneficiary's verification status.                                                                                            |
-| D-FR-04 | The system shall allow authorized administrators to approve, reject, or request corrections to submitted documents and record the reason for the decision. |
-| D-FR-05 | The system shall allow beneficiaries to submit requests for supported physical resources.                                                                  |
-| D-FR-06 | The system shall support monetary assistance requests if this category is enabled by the program.                                                          |
-| D-FR-07 | The system shall allow donors to register and record offers of physical resources or monetary donations.                                                   |
-| D-FR-08 | The system shall maintain donation records, including donor, donation type, quantity or amount, and status.                                                |
-| D-FR-09 | The system shall maintain resource inventory, including available, reserved, allocated, and received quantities as applicable.                             |
-| D-FR-10 | The system shall clearly display when a resource is unavailable.                                                                                           |
-| D-FR-11 | The system shall prevent allocation of physical resources when sufficient available stock does not exist.                                                  |
-| D-FR-12 | The system shall allow authorized administrators to review and decide on beneficiary requests.                                                             |
-| D-FR-13 | The system shall allow authorized administrators to allocate available resources to eligible beneficiaries.                                                |
-| D-FR-14 | The system shall record the beneficiary, resource, quantity, allocation decision, and collection instructions for each allocation.                         |
-| D-FR-15 | The system shall send an SMS to the beneficiary's registered phone number when an allocated resource is ready for collection.                              |
-| D-FR-16 | The SMS shall include the resource name and relevant collection details, such as location and contact information, when available.                         |
-| D-FR-17 | The system shall allow authorized administrators to record whether an allocated resource has been collected.                                               |
-| D-FR-18 | The system shall update inventory records according to the resource reservation, allocation, and collection rules.                                         |
-| D-FR-19 | The system shall allow donors to view their own donation records and relevant status updates.                                                              |
-| D-FR-20 | The system shall maintain audit records for document verification, donation entry, request decisions, resource allocation, and collection confirmation.    |
-| D-FR-21 | The system shall provide administrative reports on beneficiary verification, requests, donations, inventory, and allocations.                              |
-| D-FR-22 | The system shall restrict access to beneficiary documents and personal information according to user permissions.                                          |
+The system is pre-seeded with the 8 official assistive device categories offered by the Department of Social Welfare & Women Development:
 
-## 4. Business Rules
+| Resource Type Key | Urdu Name | English Name | Initial Seeded Stock |
+| :--- | :--- | :--- | :---: |
+| `electric_wheelchair` | الیکٹرک وہیل چیئر | Electric Wheelchair | 8 |
+| `tricycle` | ٹرائی سائیکل | Tricycle | 12 |
+| `wheelchair` | وہیل چیئر | Standard Wheelchair | 25 |
+| `walker` | واکر | Mobility Walker | 18 |
+| `crutches` | بیساکھی | Crutches | 30 |
+| `listening_device` | سماعت کا آلہ | Hearing Aid / Listening Device | 15 |
+| `white_stick` | سفید چھڑی | White Cane (for Visually Impaired) | 40 |
+| `sewing_machine` | سلائی مشین | Sewing Machine (Livelihood Support) | 10 |
 
-- D-BR-01 — Verification: Beneficiaries must satisfy the configured eligibility requirements before receiving assistance subject to verification.
-- D-BR-02 — Availability: A resource must be recorded as available and have sufficient unreserved quantity before allocation.
-- D-BR-03 — Unavailable resources: The system must display an unavailable message and may allow the request to remain pending, according to program policy.
-- D-BR-04 — Allocation authority: Allocation decisions must be made by an authorized administrator unless an explicitly approved automated allocation policy is introduced.
-- D-BR-05 — SMS notification: The collection notification must be triggered only when the allocation is ready for collection.
-- D-BR-06 — Collection records: Inventory and allocation records must be updated consistently when collection is confirmed.
-- D-BR-07 — Document privacy: Only authorized personnel may access submitted verification documents.
-- D-BR-08 — Monetary donations: The system must record financial contributions and allocations accurately. Payment processing, refunds, and financial custody procedures must be specified separately if the system will handle money directly.
+---
 
-## 5. UML Sequence Diagram — Beneficiary Verification and Resource Request
+## 5. Database Schema
 
-![sequence_diagram](verification.png)
+The relational database (`prisma/schema.prisma`) consists of **7 core tables**:
 
-## 6. UML Sequence Diagram — Resource Allocation and SMS Notification
+### 5.1 `Users` (`model User`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `user_id` | `Int` | Primary Key, Auto-increment |
+| `username` | `String` | Unique, Not Null |
+| `name` | `String` | Not Null (Full Name in Urdu or English) |
+| `email` | `String` | Unique, Not Null (`<username>@ajk.gov.pk`) |
+| `password_hash` | `String` | Not Null (`bcrypt` hash) |
+| `role` | `String` | `"admin"` \| `"donor"` \| `"beneficiary"` |
+| `phone_number` | `String` | Not Null (`03XX-XXXXXXX`) |
+| `is_verified` | `Boolean` | Default `false` (`true` once verified by Admin) |
+| `created_at` | `DateTime` | Default `now()` |
 
-![sequence_diagram](resource_allocation.png)
+### 5.2 `Resources` (`model Resource`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `resource_id` | `Int` | Primary Key, Auto-increment |
+| `resource_name` | `String` | Not Null (Urdu name of assistive device) |
+| `resource_type` | `String` | One of the 8 assistive device category keys |
+| `quantity_available` | `Int` | Default `0` (Non-negative available stock count) |
+| `created_at` | `DateTime` | Default `now()` |
 
-## 7. Acceptance Criteria
+### 5.3 `Donations` (`model Donation`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `donation_id` | `Int` | Primary Key, Auto-increment |
+| `donor_id` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `donation_type` | `String` | `"money"` \| `"resource"` |
+| `resource_id` | `Int?` | Foreign Key $\rightarrow$ `Resources(resource_id)` (nullable until procured) |
+| `amount` | `Float?` | Monetary amount in PKR (for `"money"` donations) |
+| `quantity` | `Int?` | Item quantity (for `"resource"` donations or procured stock) |
+| `status` | `String` | `"pending"` \| `"accepted"` \| `"rejected"` |
+| `notes` | `String?` | Payment reference, delivery details, or admin review remarks |
+| `donated_at` | `DateTime` | Default `now()` |
+| `reviewed_by` | `Int?` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `reviewed_at` | `DateTime?` | Timestamp of admin review |
 
-- Beneficiaries can submit verification documents and view their verification status.
-- Administrators can approve, reject, or request corrections to submitted documents.
-- Unverified beneficiaries cannot receive assistance requiring approved verification.
-- Donors can record contributions, and administrators can manage those records.
-- Resource availability is displayed accurately.
-- The system prevents duplicate or excessive allocation of physical inventory.
-- A beneficiary receives an SMS when an allocation is ready for collection, subject to the phone number being valid and the SMS service being available.
-- SMS delivery failures are recorded, and administrators can retry notifications.
-- Confirmed collection is reflected in the allocation and inventory records.
-- Donors cannot access private beneficiary documents or unrelated personal information.
+### 5.4 `BeneficiaryVerifications` (`model BeneficiaryVerification`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `verification_id` | `Int` | Primary Key, Auto-increment |
+| `beneficiary_id` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `disability_details` | `String` | Summary description of verification submission |
+| `document_url` | `String` | JSON array of uploaded Disability Certificate & CNIC image Data URIs |
+| `status` | `String` | `"pending"` \| `"approved"` \| `"rejected"` |
+| `notes` | `String?` | Admin verification remarks or rejection reason |
+| `verified_by` | `Int?` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `verified_at` | `DateTime?` | Timestamp of verification decision |
+| `created_at` | `DateTime` | Default `now()` |
 
-## 8. Shared Data Requirements
+### 5.5 `ResourceRequests` (`model ResourceRequest`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `request_id` | `Int` | Primary Key, Auto-increment |
+| `beneficiary_id` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `resource_id` | `Int` | Foreign Key $\rightarrow$ `Resources(resource_id)` |
+| `quantity` | `Int` | Positive integer requested |
+| `status` | `String` | `"pending"` \| `"approved"` \| `"rejected"` \| `"fulfilled"` \| `"cancelled"` |
+| `notes` | `String?` | District, need description, or admin decision remarks |
+| `requested_at` | `DateTime` | Default `now()` |
+| `reviewed_by` | `Int?` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `reviewed_at` | `DateTime?` | Timestamp of review |
 
-The following core entities should be included in the system data model. Their final attributes and relationships will be specified during database design.
+### 5.6 `ResourceIssues` (`model ResourceIssue`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `issue_id` | `Int` | Primary Key, Auto-increment |
+| `request_id` | `Int` | Foreign Key $\rightarrow$ `ResourceRequests(request_id)` |
+| `resource_id` | `Int` | Foreign Key $\rightarrow$ `Resources(resource_id)` |
+| `donation_id` | `Int?` | Foreign Key $\rightarrow$ `Donations(donation_id)` (links issuance to donor donation) |
+| `beneficiary_id` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `issued_by` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `quantity` | `Int` | Quantity issued |
+| `issued_at` | `DateTime` | Default `now()` |
+| `returned_quantity` | `Int` | Default `0` |
+| `return_condition` | `String?` | `"reusable"` \| `"damaged"` \| `"lost"` |
+| `return_recorded_by` | `Int?` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `returned_at` | `DateTime?` | Timestamp when return was recorded |
 
-### Hospital system
+### 5.7 `Notifications` (`model Notification`)
+| Column | Type | Constraints / Description |
+| :--- | :--- | :--- |
+| `notification_id` | `Int` | Primary Key, Auto-increment |
+| `user_id` | `Int` | Foreign Key $\rightarrow$ `Users(user_id)` |
+| `title` | `String` | Notification heading in Urdu |
+| `message` | `String` | Detailed SMS/in-app notification body |
+| `is_read` | `Boolean` | Default `false` |
+| `created_at` | `DateTime` | Default `now()` |
 
-Hospital — Hospital ID, name, contact information, departments
+---
 
-User — User ID, hospital association, role, authentication details
+## 6. System Architecture & UML Diagrams
 
-Referral — Referral ID, patient details, referring hospital, designated receiving hospital, destination department, clinical summary, treatment provided, submission timestamp
+### 6.1 UML Class Diagram
 
-Audit Record — Event ID, user, action, timestamp, relevant record identifier
+```mermaid
+classDiagram
+    class User {
+        +int user_id
+        +string username
+        +string name
+        +string email
+        +string password_hash
+        +Role role
+        +string phone_number
+        +bool is_verified
+        +DateTime created_at
+        +register(username, name, phone, password, role)
+        +login(username, password)
+        +logout()
+    }
 
-### Disability support system
+    class Admin {
+        +verifyBeneficiary(verificationId, status, notes)
+        +reviewRequest(requestId, status, notes)
+        +issueResource(requestId, donationId, quantity)
+        +recordReturn(issueId, returnedQuantity, returnCondition)
+        +reviewDonation(donationId, status, resourceId, quantity, notes)
+        +manageResourceCatalog(resourceName, resourceType, quantity)
+    }
 
-Beneficiary — Beneficiary ID, profile, contact information, verification status
+    class Donor {
+        +donateMoney(amount, resourceId, notes)
+        +donateResource(resourceId, quantity, notes)
+        +viewAllocationHistory()
+    }
 
-Verification Document — Document ID, beneficiary ID, document type, review decision, review reason
+    class Beneficiary {
+        +uploadVerificationImages(documentImages)
+        +requestResource(resourceId, quantity, notes)
+        +viewDashboardAndRequests()
+    }
 
-Donor and Donation — Donor ID, donation ID, donation type, quantity or amount, donation status
+    class Resource {
+        +int resource_id
+        +string resource_name
+        +ResourceType resource_type
+        +int quantity_available
+        +DateTime created_at
+        +increaseStock(quantity)
+        +decreaseStock(quantity)
+    }
 
-Resource and Inventory — Resource ID, category, available quantity, reserved quantity, location
+    class Donation {
+        +int donation_id
+        +int donor_id
+        +DonationType donation_type
+        +int resource_id
+        +float amount
+        +int quantity
+        +DonationStatus status
+        +string notes
+        +DateTime donated_at
+        +int reviewed_by
+        +DateTime reviewed_at
+        +accept()
+        +reject(reason)
+    }
 
-Resource Request — Request ID, beneficiary ID, resource requested, quantity, decision
+    class BeneficiaryVerification {
+        +int verification_id
+        +int beneficiary_id
+        +string disability_details
+        +string document_url
+        +VerificationStatus status
+        +string notes
+        +int verified_by
+        +DateTime verified_at
+        +DateTime created_at
+        +approve(adminId, notes)
+        +reject(adminId, reason)
+    }
 
-Allocation — Allocation ID, request ID, resource, quantity, collection status, collection details
+    class ResourceRequest {
+        +int request_id
+        +int beneficiary_id
+        +int resource_id
+        +int quantity
+        +RequestStatus status
+        +string notes
+        +DateTime requested_at
+        +int reviewed_by
+        +DateTime reviewed_at
+        +submit()
+        +approve(adminId, notes)
+        +reject(adminId, reason)
+        +markFulfilled()
+    }
 
-Notification — Notification ID, recipient, allocation reference, message type, attempt time, delivery result
+    class ResourceIssue {
+        +int issue_id
+        +int request_id
+        +int resource_id
+        +int donation_id
+        +int beneficiary_id
+        +int issued_by
+        +int quantity
+        +DateTime issued_at
+        +int returned_quantity
+        +ReturnCondition return_condition
+        +int return_recorded_by
+        +DateTime returned_at
+        +issueToBeneficiary()
+        +recordReturn(quantity, condition)
+    }
 
-## 9. Important Assumptions and Constraints
+    class Notification {
+        +int notification_id
+        +int user_id
+        +string title
+        +string message
+        +bool is_read
+        +DateTime created_at
+        +markAsRead()
+    }
 
-1. Both systems are web-based, and the technology stack remains undecided.
-2. The hospital system assumes participating hospitals have agreed to the designated-hospital admission policy.
-3. Hospital referral data will be shared only with authorized personnel at the intended destination.
-4. The disability support system assumes administrators are responsible for verification and allocation decisions.
-5. SMS notifications depend on an available messaging provider and a valid beneficiary phone number.
-6. Direct payment processing, integration with hospital information systems, and external identity verification are not assumed to be part of the initial release.
-7. Legal, clinical, data-protection, and organizational requirements must be confirmed for the deployment jurisdiction.
+    User <|-- Admin
+    User <|-- Donor
+    User <|-- Beneficiary
+    User "1" --> "0..*" Notification : receives
+    Donor "1" --> "0..*" Donation : submits
+    Admin "0..1" --> "0..*" Donation : reviews
+    Donation "0..*" --> "0..1" Resource : supplies / procures
+    Donation "0..1" --> "0..*" ResourceIssue : funds / allocates
+    Beneficiary "1" --> "0..*" BeneficiaryVerification : uploads
+    Admin "0..1" --> "0..*" BeneficiaryVerification : verifies
+    Beneficiary "1" --> "0..*" ResourceRequest : submits
+    ResourceRequest "*" --> "1" Resource : targets
+    Admin "0..1" --> "0..*" ResourceRequest : reviews
+    ResourceRequest "1" --> "0..*" ResourceIssue : fulfilled by
+    Beneficiary "1" --> "0..*" ResourceIssue : receives
+    ResourceIssue "*" --> "1" Resource : decrements
+    Admin "1" --> "0..*" ResourceIssue : issues & records return
+```
 
-## 10. Final Scope Distinction
+### 6.2 Sequence Diagram — Beneficiary Document Upload & Verification
 
-| Capability              | Hospital referral system                                 | Disability support system                         |
-| ----------------------- | -------------------------------------------------------- | ------------------------------------------------- |
-| Primary workflow        | Submit referral to a designated hospital                 | Verify, request, donate, and allocate             |
-| Administrative decision | Designated receiving hospital under the admission policy | Administrator approves eligibility and allocation |
-| Notifications           | New referral notification                                | Resource-ready SMS                                |
-| Lifecycle tracking      | Not required                                             | Allocation and collection records required        |
-| Inventory management    | Not required                                             | Required                                          |
-| Sensitive information   | Patient clinical information                             | Beneficiary documents and personal information    |
+```mermaid
+sequenceDiagram
+    actor Beneficiary
+    actor Admin
+    participant UI as Beneficiary / Admin UI
+    participant API as Verifications API (/api/verifications)
+    participant DB as Prisma SQLite DB
 
-Recommendation: Treat these as two separate SRS documents, each with its own use cases, requirements, sequence diagrams, and acceptance tests. The hospital system should focus on referral information exchange and the designated-hospital admission policy; the disability support system should focus on verification, inventory integrity, allocation, and collection notifications.
+    Beneficiary->>UI: Select Disability Certificate & CNIC/Form-B images
+    UI->>UI: Validate image MIME types & generate Base64 Data URI previews
+    Beneficiary->>UI: Submit verification images
+    UI->>API: POST /api/verifications { document_images }
+    API->>DB: Create BeneficiaryVerification (status = "pending")
+    DB-->>API: Verification saved
+    API-->>Beneficiary: Show confirmation notification
 
-One remaining policy point for the hospital SRS is how to handle a designated hospital that cannot safely provide the required care. That exception should be formally defined before the admission requirement is treated as an enforceable operational rule.
+    Admin->>UI: Inspect uploaded images in Admin Lightbox
+    Admin->>API: PATCH /api/verifications/:id { status, notes }
+    alt Approved
+        API->>DB: Update Verification (status = "approved") & User (is_verified = true)
+        API->>DB: Create Notification ("Account & Certificate Verified")
+        DB-->>Beneficiary: In-App / SMS Alert: Eligible to receive assistive devices
+    else Rejected
+        API->>DB: Update Verification (status = "rejected", notes = reason)
+        API->>DB: Create Notification ("Verification Declined with Reason")
+        DB-->>Beneficiary: In-App / SMS Alert: Re-upload clear documents
+    end
+```
+
+### 6.3 Sequence Diagram — Resource Request, Approval, Allocation & Notification
+
+```mermaid
+sequenceDiagram
+    actor Beneficiary
+    actor Admin
+    participant Dash as Beneficiary Dashboard (/beneficiary)
+    participant ReqPage as Request Page (/beneficiary/request)
+    participant API as Requests & Issues API (/api/requests, /api/issues)
+    participant DB as Prisma SQLite DB
+
+    Beneficiary->>Dash: Click on any listed Resource Card
+    Dash->>ReqPage: Navigate to /beneficiary/request?resource_id=X (pre-selected)
+    Beneficiary->>ReqPage: Enter quantity & district/need notes, click Submit
+    ReqPage->>API: POST /api/requests { resource_id, quantity, notes }
+    API->>DB: Save ResourceRequest (status = "pending") & create Notification
+    API-->>Beneficiary: Request recorded in history
+
+    Admin->>API: PATCH /api/requests/:id { status: "approved" }
+    API->>DB: Update ResourceRequest status & notify Beneficiary
+    Admin->>API: POST /api/issues { request_id, donation_id, quantity }
+    API->>DB: Check Beneficiary is_verified == true & Resource quantity_available >= quantity
+    alt Stock Sufficient & Beneficiary Verified
+        API->>DB: Create ResourceIssue (linked to donor's donation_id)
+        API->>DB: Decrement Resource.quantity_available by quantity
+        API->>DB: Update ResourceRequest (status = "fulfilled")
+        API->>DB: Create Collection Notification (with District Social Welfare Office details)
+        DB-->>Beneficiary: SMS / In-App Alert: "Assistive device issued and ready for collection"
+    else Insufficient Stock or Unverified
+        API-->>Admin: HTTP 400 Error (Prevent over-allocation)
+    end
+```
+
+### 6.4 Sequence Diagram — Donations, Procurement & Impact Tracking
+
+```mermaid
+sequenceDiagram
+    actor Donor
+    actor Admin
+    participant UI as Donor / Admin Portal
+    participant API as Donations API (/api/donations)
+    participant DB as Prisma SQLite DB
+
+    Donor->>UI: Select Donation Type ("resource" or "money")
+    Donor->>API: POST /api/donations { donation_type, resource_id, quantity / amount, notes }
+    API->>DB: Create Donation record (status = "pending")
+    API-->>Donor: Confirmation notification created
+
+    Admin->>UI: Review pending donation in Admin Dashboard
+    Admin->>API: PATCH /api/donations/:id { status, resource_id, quantity, notes }
+    alt Donation Accepted (Physical Resource or Procured from Money)
+        API->>DB: Update Donation (status = "accepted", reviewed_by = Admin)
+        API->>DB: Increment Resource.quantity_available by quantity
+        API->>DB: Create Donor Notification ("Donation accepted & added to stock")
+        DB-->>Donor: Notification delivered and allocation history updated
+    else Donation Rejected
+        API->>DB: Update Donation (status = "rejected", notes = reason)
+        API->>DB: Create Donor Notification ("Donation declined with reason")
+        DB-->>Donor: Notification delivered
+    end
+```
+
+### 6.5 Sequence Diagram — Resource Return & Inventory Restoration
+
+```mermaid
+sequenceDiagram
+    actor Beneficiary
+    actor Admin
+    participant API as Return API (/api/issues/:id/return)
+    participant DB as Prisma SQLite DB
+
+    Beneficiary->>Admin: Return issued assistive resource
+    Admin->>API: PATCH /api/issues/:id/return { returned_quantity, return_condition }
+    API->>DB: Update ResourceIssue (returned_quantity, return_condition, returned_at)
+    alt return_condition == "reusable"
+        API->>DB: Increment Resource.quantity_available by returned_quantity
+    else return_condition == "damaged" or "lost"
+        API->>DB: Keep stock unchanged (record condition for audit)
+    end
+    API->>DB: Create Notification for Beneficiary ("Resource return recorded")
+    DB-->>Beneficiary: Notification delivered
+```
+
+---
+
+## 7. REST API Endpoints & Role Permissions
+
+| Endpoint | HTTP Method | Permitted Roles | Description |
+| :--- | :--- | :--- | :--- |
+| `/api/auth/register` | `POST` | Public (`donor`, `beneficiary`) | Validates signup fields, hashes password, creates user & welcome notification, sets JWT cookie |
+| `/api/auth/login` | `POST` | All (`admin`, `donor`, `beneficiary`) | Validates username/email & password, verifies `bcrypt` hash, sets `ajk_sw_token` cookie |
+| `/api/auth/logout` | `POST` | Authenticated Users | Clears the `ajk_sw_token` HTTP-only session cookie |
+| `/api/auth/me` | `GET` | Authenticated Users | Returns the currently authenticated user profile |
+| `/api/dashboard` | `GET` | Authenticated Users | Aggregates role-specific resources, verifications, requests, donations, issues, and notifications |
+| `/api/resources` | `GET` / `POST` | `GET`: All, `POST`: `admin` | Lists available assistive devices or adds/increments stock in the catalog |
+| `/api/resources/[id]` | `PATCH` | `admin` | Updates stock count or details of a specific assistive resource |
+| `/api/verifications` | `GET` / `POST` | `beneficiary`, `admin` | Uploads disability certificate/CNIC images (`POST`) or lists verification records (`GET`) |
+| `/api/verifications/[id]` | `PATCH` | `admin` | Approves or rejects beneficiary document verification and updates `User.is_verified` |
+| `/api/requests` | `GET` / `POST` | `beneficiary`, `admin` | Submits an assistive resource request (`POST`) or lists requests (`GET`) |
+| `/api/requests/[id]` | `PATCH` | `admin`, `beneficiary` | Admin approves/rejects request; Beneficiary can cancel a pending request |
+| `/api/donations` | `GET` / `POST` | `donor`, `admin` | Submits monetary or physical resource donation (`POST`) or lists donations (`GET`) |
+| `/api/donations/[id]` | `PATCH` | `admin` | Accepts/rejects donation, procures stock from monetary donations, increments `quantity_available` |
+| `/api/issues` | `GET` / `POST` | `admin` | Issues approved resource to verified beneficiary, links `donation_id`, decrements available stock |
+| `/api/issues/[id]/return` | `PATCH` | `admin` | Records returned quantity and condition (`reusable`, `damaged`, `lost`), restores reusable stock |
+| `/api/notifications` | `GET` / `PATCH` | Authenticated Users | Fetches user notifications and marks notifications as read |
+
+---
+
+## 8. Project Structure
+
+```text
+├── prisma/
+│   ├── dev.db                         # Pre-seeded SQLite database (bundled for serverless cold starts)
+│   ├── schema.prisma                  # Prisma relational database schema (7 models)
+│   └── seed.ts                        # Database seed script with AJ&K accounts, resources & SVG certificates
+├── public/
+│   └── disability-support-icon.png    # Official portal emblem & favicon asset
+├── src/
+│   ├── app/
+│   │   ├── admin/                     # Admin Control Center (/admin)
+│   │   ├── api/                       # Next.js REST API Route Handlers (/api/*)
+│   │   ├── beneficiary/               # Beneficiary Dashboard (/beneficiary) & Request Form (/beneficiary/request)
+│   │   ├── donate/                    # Donor Dashboard (/donate) & Contribution Form (/donate/submit)
+│   │   ├── login/                     # Centered Login Page with validation (/login)
+│   │   ├── signup/                    # Centered Signup Page with validation (/signup)
+│   │   ├── globals.css                # Global styles, RTL rules & Jameel Noori Nastaleeq typography
+│   │   ├── icon.png                   # App Router favicon
+│   │   ├── layout.tsx                 # Root RTL Urdu layout (`lang="ur" dir="rtl"`)
+│   │   └── page.tsx                   # Root entry (renders PublicLandingPage or redirects by role)
+│   ├── components/
+│   │   ├── AjkHeader.tsx              # Official AJ&K green-and-gold header & notifications drawer
+│   │   ├── PublicLandingPage.tsx      # Public landing page with assistive catalog & eligibility terms
+│   │   └── ResourceIcons.tsx          # Custom SVG icons for all 8 assistive device categories
+│   └── lib/
+│       ├── auth.ts                    # JWT creation, verification & RBAC session helpers
+│       └── prisma.ts                  # Prisma client singleton with Vercel `/tmp/dev.db` auto-seeding
+├── .env.example                       # Example environment configuration
+├── next.config.mjs                    # Next.js configuration
+├── package.json                       # Project dependencies and scripts
+├── postcss.config.mjs                 # PostCSS configuration
+├── tailwind.config.ts                 # Tailwind CSS theme & Urdu font configuration
+└── tsconfig.json                      # TypeScript compiler configuration
+```
+
+---
+
+## 9. Getting Started (Local Setup)
+
+### 9.1 Prerequisites
+- **Node.js** `v18.17+` or `v20+`
+- **npm** `v9+`
+
+### 9.2 Installation & Database Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` (if not already present):
+   ```env
+   DATABASE_URL="file:./dev.db"
+   JWT_SECRET="ajk-social-welfare-disability-support-secret-2026"
+   ```
+
+3. **Initialize & seed the SQLite database:**
+   ```bash
+   npm run setup
+   ```
+   *(This runs `prisma generate`, `prisma db push`, and `tsx prisma/seed.ts` to populate the 8 assistive resources, sample verifications, donations, and demo accounts).*
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000` in your browser.
+
+---
+
+## 10. Pre-Seeded Demo Accounts
+
+You can test every workflow immediately using the pre-seeded accounts on `/login`:
+
+| Role | Username | Password | Account Holder Name | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Administrator** | `admin` | `admin123` | محمد طارق خان (ایڈمنسٹریٹر آزاد کشمیر) | Verified Admin |
+| **Donor** | `donor` | `donor123` | سردار میر آفتاب علی خان | Verified Donor |
+| **Beneficiary (Verified)** | `ali` | `user123` | احمد علی کشمیری (مظفرآباد) | Verified Beneficiary |
+| **Beneficiary (Pending)** | `fatima` | `user123` | فاطمہ بی بی (راولاکوٹ) | Pending Verification |
