@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id       Int      @id @default(autoincrement())
+  username      String   @unique
+  name          String
+  email         String   @unique
+  password_hash String
+  role          String   // "admin" | "donor" | "beneficiary"
+  phone_number  String
+  is_verified   Boolean  @default(false)
+  created_at    DateTime @default(now())
+
+  donations                 Donation[]                @relation("DonorDonations")
+  reviewed_donations        Donation[]                @relation("AdminReviewedDonations")
+  verifications             BeneficiaryVerification[] @relation("BeneficiaryVerifications")
+  verified_verifications    BeneficiaryVerification[] @relation("AdminVerifiedVerifications")
+  requests                  ResourceRequest[]         @relation("BeneficiaryRequests")
+  reviewed_requests         ResourceRequest[]         @relation("AdminReviewedRequests")
+  received_issues           ResourceIssue[]           @relation("BeneficiaryIssues")
+  issued_resources          ResourceIssue[]           @relation("AdminIssuedResources")
+  recorded_returns          ResourceIssue[]           @relation("AdminRecordedReturns")
+  notifications             Notification[]
+
+  @@map("Users")
+}
+
+model Resource {
+  resource_id        Int      @id @default(autoincrement())
+  resource_name      String
+  resource_type      String   // "electric_wheelchair" | "wheelchair" | "tricycle" | "walker" | "crutches" | "listening_device" | "white_stick" | "sewing_machine"
+  quantity_available Int      @default(0)
+  created_at         DateTime @default(now())
+
+  donations Donation[]
+  requests  ResourceRequest[]
+  issues    ResourceIssue[]
+
+  @@map("Resources")
+}
+
+model Donation {
+  donation_id   Int       @id @default(autoincrement())
+  donor_id      Int
+  donation_type String    // "money" | "resource"
+  resource_id   Int?
+  amount        Float?
+  quantity      Int?
+  status        String    @default("pending") // "pending" | "accepted" | "rejected"
+  notes         String?
+  donated_at    DateTime  @default(now())
+  reviewed_by   Int?
+  reviewed_at   DateTime?
+
+  donor    User            @relation("DonorDonations", fields: [donor_id], references: [user_id])
+  resource Resource?       @relation(fields: [resource_id], references: [resource_id])
+  reviewer User?           @relation("AdminReviewedDonations", fields: [reviewed_by], references: [user_id])
+  issues   ResourceIssue[]
+
+  @@index([donor_id])
+  @@index([resource_id])
+  @@index([reviewed_by])
+  @@map("Donations")
+}
+
+model BeneficiaryVerification {
+  verification_id    Int       @id @default(autoincrement())
+  beneficiary_id     Int
+  disability_details String
+  document_url       String
+  status             String    @default("pending") // "pending" | "approved" | "rejected"
+  notes              String?
+  verified_by        Int?
+  verified_at        DateTime?
+  created_at         DateTime  @default(now())
+
+  beneficiary User  @relation("BeneficiaryVerifications", fields: [beneficiary_id], references: [user_id])
+  verifier    User? @relation("AdminVerifiedVerifications", fields: [verified_by], references: [user_id])
+
+  @@index([beneficiary_id])
+  @@index([verified_by])
+  @@map("BeneficiaryVerifications")
+}
+
+model ResourceRequest {
+  request_id     Int       @id @default(autoincrement())
+  beneficiary_id Int
+  resource_id    Int
+  quantity       Int
+  status         String    @default("pending") // "pending" | "approved" | "rejected" | "fulfilled" | "cancelled"
+  notes          String?
+  requested_at   DateTime  @default(now())
+  reviewed_by    Int?
+  reviewed_at    DateTime?
+
+  beneficiary User            @relation("BeneficiaryRequests", fields: [beneficiary_id], references: [user_id])
+  resource    Resource        @relation(fields: [resource_id], references: [resource_id])
+  reviewer    User?           @relation("AdminReviewedRequests", fields: [reviewed_by], references: [user_id])
+  issues      ResourceIssue[]
+
+  @@index([beneficiary_id])
+  @@index([resource_id])
+  @@index([reviewed_by])
+  @@map("ResourceRequests")
+}
+
+model ResourceIssue {
+  issue_id           Int       @id @default(autoincrement())
+  request_id         Int
+  resource_id        Int
+  donation_id        Int?
+  beneficiary_id     Int
+  issued_by          Int
+  quantity           Int
+  issued_at          DateTime  @default(now())
+  returned_quantity  Int       @default(0)
+  return_condition   String?   // "reusable" | "damaged" | "lost"
+  return_recorded_by Int?
+  returned_at        DateTime?
+
+  request         ResourceRequest @relation(fields: [request_id], references: [request_id])
+  resource        Resource        @relation(fields: [resource_id], references: [resource_id])
+  donation        Donation?       @relation(fields: [donation_id], references: [donation_id])
+  beneficiary     User            @relation("BeneficiaryIssues", fields: [beneficiary_id], references: [user_id])
+  issuer          User            @relation("AdminIssuedResources", fields: [issued_by], references: [user_id])
+  return_recorder User?           @relation("AdminRecordedReturns", fields: [return_recorded_by], references: [user_id])
+
+  @@index([request_id])
+  @@index([resource_id])
+  @@index([donation_id])
+  @@index([beneficiary_id])
+  @@index([issued_by])
+  @@map("ResourceIssues")
+}
+
+model Notification {
+  notification_id Int      @id @default(autoincrement())
+  user_id         Int
+  title           String
+  message         String
+  is_read         Boolean  @default(false)
+  created_at      DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id])
+  @@map("Notifications")
+}
