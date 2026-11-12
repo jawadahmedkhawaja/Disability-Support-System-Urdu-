@@ -11,9 +11,39 @@ export async function POST(req: Request) {
       .toLowerCase()
       .trim();
 
-    if (!identifier || !password) {
+    const rawPassword = typeof password === "string" ? password : "";
+
+    if (!identifier) {
       return NextResponse.json(
-        { error: "یوزر نیم اور پاس ورڈ درج کرنا لازمی ہے۔" },
+        { error: "براہ کرم اپنا یوزر نیم درج کریں۔", field: "username" },
+        { status: 400 }
+      );
+    }
+
+    if (identifier.length < 3 || identifier.length > 50) {
+      return NextResponse.json(
+        { error: "یوزر نیم کم از کم 3 اور زیادہ سے زیادہ 50 حروف پر مشتمل ہونا چاہیے۔", field: "username" },
+        { status: 400 }
+      );
+    }
+
+    if (!/^[a-z0-9_.-]+(@[a-z0-9.-]+\.[a-z]{2,})?$/i.test(identifier)) {
+      return NextResponse.json(
+        { error: "یوزر نیم میں صرف انگریزی حروف، نمبرز یا انڈرسکور (_) استعمال کریں (خالی جگہ نہیں)۔", field: "username" },
+        { status: 400 }
+      );
+    }
+
+    if (!rawPassword) {
+      return NextResponse.json(
+        { error: "براہ کرم اپنا پاس ورڈ درج کریں۔", field: "password" },
+        { status: 400 }
+      );
+    }
+
+    if (rawPassword.length < 6 || rawPassword.length > 64) {
+      return NextResponse.json(
+        { error: "پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔", field: "password" },
         { status: 400 }
       );
     }

@@ -12,13 +12,33 @@ import {
   User,
   Phone,
   BadgeCheck,
+  AlertCircle,
+  CheckCircle2,
+  Eye,
+  EyeOff,
 } from "lucide-react";
+
+type FieldErrors = {
+  username?: string;
+  password?: string;
+  regUsername?: string;
+  name?: string;
+  phone?: string;
+  regPassword?: string;
+  confirmPassword?: string;
+};
 
 export default function LoginPage() {
   const router = useNextRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
+
+  // Password visibility toggles
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegPassword, setShowRegPassword] = useState(false);
 
   // Login fields — strictly empty by default!
   const [username, setUsername] = useState("");
@@ -28,21 +48,153 @@ export default function LoginPage() {
   const [regUsername, setRegUsername] = useState("");
   const [name, setName] = useState("");
   const [regPassword, setRegPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState<"beneficiary" | "donor">("beneficiary");
+
+  // Validation helpers
+  const validateLoginUsername = (val: string): string | undefined => {
+    const trimmed = val.trim();
+    if (!trimmed) {
+      return "براہ کرم اپنا یوزر نیم درج کریں۔";
+    }
+    if (trimmed.length < 3) {
+      return "یوزر نیم کم از کم 3 حروف پر مشتمل ہونا چاہیے۔";
+    }
+    if (trimmed.length > 50) {
+      return "یوزر نیم 50 حروف سے زیادہ نہیں ہو سکتا۔";
+    }
+    if (!/^[a-zA-Z0-9_.-]+(@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})?$/.test(trimmed)) {
+      return "یوزر نیم میں صرف انگریزی حروف، نمبرز یا انڈرسکور (_) استعمال کریں (خالی جگہ نہیں)۔";
+    }
+    return undefined;
+  };
+
+  const validateLoginPassword = (val: string): string | undefined => {
+    if (!val) {
+      return "براہ کرم اپنا پاس ورڈ درج کریں۔";
+    }
+    if (val.length < 6) {
+      return "پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔";
+    }
+    if (val.length > 64) {
+      return "پاس ورڈ 64 حروف سے زیادہ نہیں ہو سکتا۔";
+    }
+    return undefined;
+  };
+
+  const validateRegUsername = (val: string): string | undefined => {
+    const trimmed = val.trim();
+    if (!trimmed) {
+      return "براہ کرم یوزر نیم درج کریں۔";
+    }
+    if (trimmed.length < 3 || trimmed.length > 25) {
+      return "یوزر نیم 3 سے 25 حروف کے درمیان ہونا چاہیے۔";
+    }
+    if (!/^[a-zA-Z]/.test(trimmed)) {
+      return "یوزر نیم کا پہلا حرف انگریزی (a-z) ہونا لازمی ہے۔";
+    }
+    if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(trimmed)) {
+      return "یوزر نیم میں صرف انگریزی حروف، نمبرز اور انڈرسکور (_) کی اجازت ہے (خالی جگہ نہیں)۔";
+    }
+    return undefined;
+  };
+
+  const validateFullName = (val: string): string | undefined => {
+    const trimmed = val.trim();
+    if (!trimmed) {
+      return "براہ کرم اپنا مکمل نام درج کریں۔";
+    }
+    if (trimmed.length < 3) {
+      return "مکمل نام کم از کم 3 حروف پر مشتمل ہونا چاہیے۔";
+    }
+    if (trimmed.length > 60) {
+      return "مکمل نام 60 حروف سے زیادہ نہیں ہو سکتا۔";
+    }
+    if (!/^[\u0600-\u06FFa-zA-Z\s.()-]+$/.test(trimmed)) {
+      return "نام میں صرف اردو یا انگریزی حروف درج کریں (نمبرز یا خصوصی علامات کی اجازت نہیں)۔";
+    }
+    return undefined;
+  };
+
+  const validatePhone = (val: string): string | undefined => {
+    const trimmed = val.trim();
+    if (!trimmed) {
+      return "براہ کرم اپنا موبائل نمبر درج کریں۔";
+    }
+    const digitsOnly = trimmed.replace(/[\s-]/g, "");
+    if (!/^03\d{9}$/.test(digitsOnly)) {
+      return "درست موبائل نمبر درج کریں جو 03 سے شروع ہو اور 11 ہندسوں پر مشتمل ہو (مثال: 0300-1234567)۔";
+    }
+    return undefined;
+  };
+
+  const validateRegPassword = (val: string): string | undefined => {
+    if (!val) {
+      return "براہ کرم پاس ورڈ درج کریں۔";
+    }
+    if (val.length < 6) {
+      return "پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔";
+    }
+    if (val.length > 64) {
+      return "پاس ورڈ 64 حروف سے زیادہ نہیں ہو سکتا۔";
+    }
+    if (!/(?=.*[A-Za-z])(?=.*\d)/.test(val)) {
+      return "پاس ورڈ میں کم از کم ایک انگریزی حرف اور ایک نمبر شامل ہونا لازمی ہے۔";
+    }
+    return undefined;
+  };
+
+  const validateConfirmPassword = (val: string, pass: string): string | undefined => {
+    if (!val) {
+      return "براہ کرم پاس ورڈ کی تصدیق کے لیے دوبارہ درج کریں۔";
+    }
+    if (val !== pass) {
+      return "دونوں پاس ورڈ ایک جیسے نہیں ہیں۔ براہ کرم یکساں پاس ورڈ درج کریں۔";
+    }
+    return undefined;
+  };
+
+  // Format phone number as 03XX-XXXXXXX while typing
+  const handlePhoneChange = (raw: string) => {
+    const cleaned = raw.replace(/[^\d-]/g, "");
+    const digits = cleaned.replace(/-/g, "").slice(0, 11);
+    let formatted = digits;
+    if (digits.length > 4) {
+      formatted = `${digits.slice(0, 4)}-${digits.slice(4)}`;
+    }
+    setPhone(formatted);
+    if (touched.phone) {
+      setFieldErrors((prev) => ({ ...prev, phone: validatePhone(formatted) }));
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const usernameErr = validateLoginUsername(username);
+    const passwordErr = validateLoginPassword(password);
+
+    setTouched({ username: true, password: true });
+    setFieldErrors({ username: usernameErr, password: passwordErr });
+
+    if (usernameErr || passwordErr) {
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username: username.trim(), password }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.field) {
+          setFieldErrors((prev) => ({ ...prev, [data.field]: data.error }));
+        }
         setError(data.error || "یوزر نیم یا پاس ورڈ غلط ہے۔");
         setLoading(false);
         return;
@@ -65,21 +217,50 @@ export default function LoginPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const regUsernameErr = validateRegUsername(regUsername);
+    const nameErr = validateFullName(name);
+    const phoneErr = validatePhone(phone);
+    const regPasswordErr = validateRegPassword(regPassword);
+    const confirmPasswordErr = validateConfirmPassword(confirmPassword, regPassword);
+
+    setTouched({
+      regUsername: true,
+      name: true,
+      phone: true,
+      regPassword: true,
+      confirmPassword: true,
+    });
+    setFieldErrors({
+      regUsername: regUsernameErr,
+      name: nameErr,
+      phone: phoneErr,
+      regPassword: regPasswordErr,
+      confirmPassword: confirmPasswordErr,
+    });
+
+    if (regUsernameErr || nameErr || phoneErr || regPasswordErr || confirmPasswordErr) {
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          username: regUsername,
-          name,
+          username: regUsername.trim(),
+          name: name.trim(),
           password: regPassword,
-          phone_number: phone,
+          phone_number: phone.trim(),
           role,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.field) {
+          setFieldErrors((prev) => ({ ...prev, [data.field]: data.error }));
+        }
         setError(data.error || "رجسٹریشن میں خرابی پیش آئی۔");
         setLoading(false);
         return;
@@ -96,6 +277,28 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
+  const switchMode = (newMode: "login" | "register") => {
+    setMode(newMode);
+    setError("");
+    setFieldErrors({});
+    setTouched({});
+  };
+
+  const getInputBorderClass = (fieldName: keyof FieldErrors, val: string) => {
+    if (touched[fieldName] && fieldErrors[fieldName]) {
+      return "border-red-500 bg-red-50/40 focus:border-red-600 focus:bg-white";
+    }
+    if (touched[fieldName] && !fieldErrors[fieldName] && val.trim().length > 0) {
+      return "border-[#2d5f3e] bg-[#f4fbf7] focus:border-[#1e462b] focus:bg-white";
+    }
+    return "border-[#cfe8d6] bg-[#f8fbf9] focus:border-[#2d5f3e] focus:bg-white";
+  };
+
+  // Password requirement indicators for signup
+  const passHasMinLen = regPassword.length >= 6;
+  const passHasLetter = /[A-Za-z]/.test(regPassword);
+  const passHasNumber = /\d/.test(regPassword);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#eef5f0] to-white pb-20">
@@ -115,10 +318,7 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 bg-[#f1f9f4] p-2 border-b border-[#cfe8d6]">
               <button
                 type="button"
-                onClick={() => {
-                  setMode("login");
-                  setError("");
-                }}
+                onClick={() => switchMode("login")}
                 className={`py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
                   mode === "login"
                     ? "bg-[#2d5f3e] text-white shadow-md"
@@ -130,10 +330,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMode("register");
-                  setError("");
-                }}
+                onClick={() => switchMode("register")}
                 className={`py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
                   mode === "register"
                     ? "bg-[#2d5f3e] text-white shadow-md"
@@ -147,13 +344,19 @@ export default function LoginPage() {
 
             <div className="p-6 sm:p-9">
               {error && (
-                <div className="mb-6 p-4 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-sm font-bold">
-                  {error}
+                <div className="mb-6 p-4 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-sm font-bold flex items-center gap-2.5">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                  <span>{error}</span>
                 </div>
               )}
 
               {mode === "login" ? (
-                <form onSubmit={handleLogin} className="space-y-6" autoComplete="off">
+                <form
+                  onSubmit={handleLogin}
+                  noValidate
+                  className="space-y-6"
+                  autoComplete="off"
+                >
                   <div className="text-center mb-2">
                     <h2 className="text-2xl font-bold text-[#1e462b] nastaliq-heading">
                       اپنے یوزر نیم اور پاس ورڈ سے لاگ ان کریں
@@ -165,51 +368,119 @@ export default function LoginPage() {
 
                   <div>
                     <label className="block text-base font-bold text-gray-800 mb-2">
-                      یوزر نیم (Username):
+                      یوزر نیم (Username): <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
                       <User className="w-5 h-5 text-[#338a4e] absolute right-4 top-3.5" />
                       <input
                         type="text"
                         required
+                        maxLength={50}
                         value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        placeholder="اپنا یوزر نیم درج کریں"
-                        className="w-full bg-[#f8fbf9] rounded-2xl border-2 border-[#cfe8d6] pr-12 pl-4 py-3 text-base focus:bg-white focus:border-[#2d5f3e] focus:outline-none transition"
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setUsername(val);
+                          if (touched.username) {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              username: validateLoginUsername(val),
+                            }));
+                          }
+                        }}
+                        onBlur={() => {
+                          setTouched((prev) => ({ ...prev, username: true }));
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            username: validateLoginUsername(username),
+                          }));
+                        }}
+                        placeholder="اپنا یوزر نیم درج کریں (کم از کم 3 حروف)"
+                        className={`w-full rounded-2xl border-2 pr-12 pl-10 py-3 text-base focus:outline-none transition ${getInputBorderClass(
+                          "username",
+                          username
+                        )}`}
                       />
+                      {touched.username && !fieldErrors.username && username.trim() && (
+                        <CheckCircle2 className="w-5 h-5 text-[#2d5f3e] absolute left-3.5 top-3.5" />
+                      )}
                     </div>
+                    {touched.username && fieldErrors.username && (
+                      <p className="mt-1.5 text-xs font-bold text-red-600 flex items-center gap-1.5">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{fieldErrors.username}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div>
                     <label className="block text-base font-bold text-gray-800 mb-2">
-                      پاس ورڈ (Password):
+                      پاس ورڈ (Password): <span className="text-red-600">*</span>
                     </label>
                     <div className="relative">
                       <Lock className="w-5 h-5 text-[#338a4e] absolute right-4 top-3.5" />
                       <input
-                        type="password"
+                        type={showLoginPassword ? "text" : "password"}
                         required
+                        maxLength={64}
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="اپنا پاس ورڈ درج کریں"
-                        className="w-full bg-[#f8fbf9] rounded-2xl border-2 border-[#cfe8d6] pr-12 pl-4 py-3 text-base focus:bg-white focus:border-[#2d5f3e] focus:outline-none transition"
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setPassword(val);
+                          if (touched.password) {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              password: validateLoginPassword(val),
+                            }));
+                          }
+                        }}
+                        onBlur={() => {
+                          setTouched((prev) => ({ ...prev, password: true }));
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            password: validateLoginPassword(password),
+                          }));
+                        }}
+                        placeholder="اپنا پاس ورڈ درج کریں (کم از کم 6 حروف)"
+                        className={`w-full rounded-2xl border-2 pr-12 pl-12 py-3 text-base focus:outline-none transition ${getInputBorderClass(
+                          "password",
+                          password
+                        )}`}
                       />
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        onClick={() => setShowLoginPassword((prev) => !prev)}
+                        className="absolute left-3.5 top-3.5 text-gray-500 hover:text-[#2d5f3e] transition"
+                        title={showLoginPassword ? "پاس ورڈ چھپائیں" : "پاس ورڈ دیکھیں"}
+                      >
+                        {showLoginPassword ? (
+                          <EyeOff className="w-5 h-5" />
+                        ) : (
+                          <Eye className="w-5 h-5" />
+                        )}
+                      </button>
                     </div>
+                    {touched.password && fieldErrors.password && (
+                      <p className="mt-1.5 text-xs font-bold text-red-600 flex items-center gap-1.5">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{fieldErrors.password}</span>
+                      </p>
+                    )}
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 text-white font-bold py-4 rounded-2xl text-lg shadow-lg transition"
+                    className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 disabled:opacity-60 text-white font-bold py-4 rounded-2xl text-lg shadow-lg transition"
                   >
                     {loading ? "لاگ ان ہو رہا ہے..." : "ڈیش بورڈ میں داخل ہوں"}
                   </button>
                 </form>
               ) : (
-                <form onSubmit={handleRegister} className="space-y-5">
+                <form onSubmit={handleRegister} noValidate className="space-y-5">
                   <div>
                     <label className="block text-base font-bold text-gray-800 mb-2.5">
-                      اکاؤنٹ کی قسم منتخب کریں:
+                      اکاؤنٹ کی قسم منتخب کریں: <span className="text-red-600">*</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <button
@@ -253,79 +524,298 @@ export default function LoginPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-bold text-gray-800 mb-1.5">
-                        یوزر نیم (Username):
+                        یوزر نیم (Username): <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <User className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
                         <input
                           type="text"
                           required
+                          maxLength={25}
                           value={regUsername}
-                          onChange={(e) => setRegUsername(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setRegUsername(val);
+                            if (touched.regUsername) {
+                              setFieldErrors((prev) => ({
+                                ...prev,
+                                regUsername: validateRegUsername(val),
+                              }));
+                            }
+                          }}
+                          onBlur={() => {
+                            setTouched((prev) => ({ ...prev, regUsername: true }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              regUsername: validateRegUsername(regUsername),
+                            }));
+                          }}
                           placeholder="مثال: ahmed_ajk"
-                          className="w-full bg-[#f8fbf9] rounded-xl border-2 border-[#cfe8d6] pr-10 pl-3 py-2.5 text-sm focus:bg-white focus:border-[#2d5f3e] focus:outline-none"
+                          className={`w-full rounded-xl border-2 pr-10 pl-9 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+                            "regUsername",
+                            regUsername
+                          )}`}
                         />
+                        {touched.regUsername &&
+                          !fieldErrors.regUsername &&
+                          regUsername.trim() && (
+                            <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3.5" />
+                          )}
                       </div>
+                      {touched.regUsername && fieldErrors.regUsername ? (
+                        <p className="mt-1 text-xs font-bold text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{fieldErrors.regUsername}</span>
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-[11px] text-gray-500">
+                          انگریزی حرف سے شروع کریں، 3 تا 25 حروف (بغیر خالی جگہ)
+                        </p>
+                      )}
                     </div>
 
                     <div>
                       <label className="block text-sm font-bold text-gray-800 mb-1.5">
-                        مکمل نام:
+                        مکمل نام: <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <BadgeCheck className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
                         <input
                           type="text"
                           required
+                          maxLength={60}
                           value={name}
-                          onChange={(e) => setName(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setName(val);
+                            if (touched.name) {
+                              setFieldErrors((prev) => ({
+                                ...prev,
+                                name: validateFullName(val),
+                              }));
+                            }
+                          }}
+                          onBlur={() => {
+                            setTouched((prev) => ({ ...prev, name: true }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              name: validateFullName(name),
+                            }));
+                          }}
                           placeholder="اپنا پورا نام درج کریں"
-                          className="w-full bg-[#f8fbf9] rounded-xl border-2 border-[#cfe8d6] pr-10 pl-3 py-2.5 text-sm focus:bg-white focus:border-[#2d5f3e] focus:outline-none"
+                          className={`w-full rounded-xl border-2 pr-10 pl-9 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+                            "name",
+                            name
+                          )}`}
                         />
+                        {touched.name && !fieldErrors.name && name.trim() && (
+                          <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3.5" />
+                        )}
                       </div>
+                      {touched.name && fieldErrors.name ? (
+                        <p className="mt-1 text-xs font-bold text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{fieldErrors.name}</span>
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-[11px] text-gray-500">
+                          شناختی کارڈ کے مطابق اردو یا انگریزی میں نام
+                        </p>
+                      )}
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-bold text-gray-800 mb-1.5">
+                      موبائل نمبر (SMS الرٹس کے لیے): <span className="text-red-600">*</span>
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
+                      <input
+                        type="tel"
+                        required
+                        maxLength={12}
+                        value={phone}
+                        onChange={(e) => handlePhoneChange(e.target.value)}
+                        onBlur={() => {
+                          setTouched((prev) => ({ ...prev, phone: true }));
+                          setFieldErrors((prev) => ({
+                            ...prev,
+                            phone: validatePhone(phone),
+                          }));
+                        }}
+                        placeholder="0300-1234567"
+                        className={`w-full rounded-xl border-2 pr-10 pl-9 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+                          "phone",
+                          phone
+                        )}`}
+                      />
+                      {touched.phone && !fieldErrors.phone && phone.trim() && (
+                        <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3.5" />
+                      )}
+                    </div>
+                    {touched.phone && fieldErrors.phone ? (
+                      <p className="mt-1 text-xs font-bold text-red-600 flex items-start gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{fieldErrors.phone}</span>
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[11px] text-gray-500">
+                        11 ہندسوں کا فعال موبائل نمبر (مثال: 0300-1234567)
+                      </p>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-bold text-gray-800 mb-1.5">
-                        موبائل نمبر (SMS الرٹس کے لیے):
-                      </label>
-                      <div className="relative">
-                        <Phone className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
-                        <input
-                          type="text"
-                          required
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="0300-1234567"
-                          className="w-full bg-[#f8fbf9] rounded-xl border-2 border-[#cfe8d6] pr-10 pl-3 py-2.5 text-sm focus:bg-white focus:border-[#2d5f3e] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-bold text-gray-800 mb-1.5">
-                        پاس ورڈ (کم از کم 6 حروف):
+                        پاس ورڈ (کم از کم 6 حروف): <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <Lock className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
                         <input
-                          type="password"
+                          type={showRegPassword ? "text" : "password"}
                           required
+                          maxLength={64}
                           value={regPassword}
-                          onChange={(e) => setRegPassword(e.target.value)}
-                          placeholder="••••••"
-                          className="w-full bg-[#f8fbf9] rounded-xl border-2 border-[#cfe8d6] pr-10 pl-3 py-2.5 text-sm focus:bg-white focus:border-[#2d5f3e] focus:outline-none"
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setRegPassword(val);
+                            if (touched.regPassword) {
+                              setFieldErrors((prev) => ({
+                                ...prev,
+                                regPassword: validateRegPassword(val),
+                                ...(touched.confirmPassword
+                                  ? {
+                                      confirmPassword: validateConfirmPassword(
+                                        confirmPassword,
+                                        val
+                                      ),
+                                    }
+                                  : {}),
+                              }));
+                            }
+                          }}
+                          onBlur={() => {
+                            setTouched((prev) => ({ ...prev, regPassword: true }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              regPassword: validateRegPassword(regPassword),
+                            }));
+                          }}
+                          placeholder="حروف اور نمبرز (مثال: ajk123)"
+                          className={`w-full rounded-xl border-2 pr-10 pl-9 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+                            "regPassword",
+                            regPassword
+                          )}`}
                         />
+                        <button
+                          type="button"
+                          tabIndex={-1}
+                          onClick={() => setShowRegPassword((prev) => !prev)}
+                          className="absolute left-3 top-3 text-gray-500 hover:text-[#2d5f3e] transition"
+                          title={showRegPassword ? "پاس ورڈ چھپائیں" : "پاس ورڈ دیکھیں"}
+                        >
+                          {showRegPassword ? (
+                            <EyeOff className="w-4 h-4" />
+                          ) : (
+                            <Eye className="w-4 h-4" />
+                          )}
+                        </button>
                       </div>
+                      {touched.regPassword && fieldErrors.regPassword && (
+                        <p className="mt-1 text-xs font-bold text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{fieldErrors.regPassword}</span>
+                        </p>
+                      )}
                     </div>
+
+                    <div>
+                      <label className="block text-sm font-bold text-gray-800 mb-1.5">
+                        پاس ورڈ کی تصدیق کریں: <span className="text-red-600">*</span>
+                      </label>
+                      <div className="relative">
+                        <Lock className="w-4 h-4 text-[#338a4e] absolute right-3.5 top-3.5" />
+                        <input
+                          type={showRegPassword ? "text" : "password"}
+                          required
+                          maxLength={64}
+                          value={confirmPassword}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setConfirmPassword(val);
+                            if (touched.confirmPassword) {
+                              setFieldErrors((prev) => ({
+                                ...prev,
+                                confirmPassword: validateConfirmPassword(val, regPassword),
+                              }));
+                            }
+                          }}
+                          onBlur={() => {
+                            setTouched((prev) => ({ ...prev, confirmPassword: true }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              confirmPassword: validateConfirmPassword(
+                                confirmPassword,
+                                regPassword
+                              ),
+                            }));
+                          }}
+                          placeholder="پاس ورڈ دوبارہ درج کریں"
+                          className={`w-full rounded-xl border-2 pr-10 pl-9 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+                            "confirmPassword",
+                            confirmPassword
+                          )}`}
+                        />
+                        {touched.confirmPassword &&
+                          !fieldErrors.confirmPassword &&
+                          confirmPassword.length > 0 && (
+                            <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3.5" />
+                          )}
+                      </div>
+                      {touched.confirmPassword && fieldErrors.confirmPassword && (
+                        <p className="mt-1 text-xs font-bold text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{fieldErrors.confirmPassword}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Live Password Validation Checklist */}
+                  <div className="bg-[#f8fbf9] border border-[#cfe8d6] rounded-xl p-3 flex flex-wrap items-center gap-4 text-xs">
+                    <span className="font-bold text-gray-700">پاس ورڈ کے اصول:</span>
+                    <span
+                      className={`flex items-center gap-1 font-bold ${
+                        passHasMinLen ? "text-[#2d5f3e]" : "text-gray-500"
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      کم از کم 6 حروف
+                    </span>
+                    <span
+                      className={`flex items-center gap-1 font-bold ${
+                        passHasLetter ? "text-[#2d5f3e]" : "text-gray-500"
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      انگریزی حرف (A-Z)
+                    </span>
+                    <span
+                      className={`flex items-center gap-1 font-bold ${
+                        passHasNumber ? "text-[#2d5f3e]" : "text-gray-500"
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      کم از کم ایک نمبر (0-9)
+                    </span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 text-white font-bold py-4 rounded-2xl text-lg shadow-lg transition"
+                    className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 disabled:opacity-60 text-white font-bold py-4 rounded-2xl text-lg shadow-lg transition"
                   >
                     {loading ? "اکاؤنٹ بنایا جا رہا ہے..." : "اکاؤنٹ رجسٹر کریں"}
                   </button>
@@ -391,7 +881,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setMode("register");
+                  switchMode("register");
                   setRole("donor");
                 }}
                 className="w-full bg-white text-[#2d5f3e] border-2 border-[#2d5f3e] hover:bg-[#2d5f3e] hover:text-white font-bold py-3 rounded-2xl text-sm shadow-sm transition"
