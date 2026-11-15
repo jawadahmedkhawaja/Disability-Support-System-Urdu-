@@ -44,7 +44,7 @@ function ResourceRequestContent() {
 
   const loadData = useCallback(async () => {
     try {
-      const res = await fetch("/api/dashboard");
+      const res = await fetch("/api/dashboard", { cache: "no-store" });
       const data = await res.json();
       if (!data.user) {
         router.push("/login");

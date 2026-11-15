@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Bell,
   LayoutDashboard,
@@ -43,16 +43,25 @@ export function AjkHeader({
   onRefresh?: () => void;
   subtitlePill?: string;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [showNotifs, setShowNotifs] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/");
-    router.refresh();
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        cache: "no-store",
+        credentials: "include",
+      });
+    } catch {
+      // ignore network errors and still navigate out
+    }
+    window.location.replace("/");
   };
 
   const handleMarkAllRead = async () => {
@@ -173,10 +182,11 @@ export function AjkHeader({
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition"
+                  disabled={loggingOut}
+                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 disabled:opacity-60 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span>لاگ آؤٹ</span>
+                  <span>{loggingOut ? "لاگ آؤٹ..." : "لاگ آؤٹ"}</span>
                 </button>
               </div>
             </div>

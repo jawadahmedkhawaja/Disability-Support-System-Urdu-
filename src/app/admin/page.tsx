@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
 
   const loadData = useCallback(async () => {
     try {
-      const res = await fetch("/api/dashboard");
+      const res = await fetch("/api/dashboard", { cache: "no-store" });
       const data = await res.json();
       if (!data.user || data.user.role !== "admin") {
         router.push("/login");
