@@ -13,33 +13,30 @@ export function SkeletonBox({ className = "" }: { className?: string }) {
 export function HeaderSkeleton() {
   return (
     <div className="w-full">
-      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-[6px] border-[#d4c34a] shadow-xl overflow-hidden">
+      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg overflow-hidden">
         {/* Top User Bar Skeleton */}
-        <div className="bg-black/25 border-b border-white/15 px-4 sm:px-8 py-3">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 animate-pulse" />
-              <div className="space-y-2">
-                <div className="h-4 w-44 rounded-lg bg-white/20 animate-pulse" />
-                <div className="h-3 w-28 rounded-lg bg-white/15 animate-pulse" />
+        <div className="bg-black/25 border-b border-white/15 px-4 sm:px-6 py-2">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-full bg-white/20 animate-pulse" />
+              <div className="space-y-1.5">
+                <div className="h-4 w-40 rounded-lg bg-white/20 animate-pulse" />
+                <div className="h-3 w-24 rounded-lg bg-white/15 animate-pulse" />
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-28 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-9 w-24 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-9 w-10 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-9 w-24 rounded-xl bg-white/20 animate-pulse" />
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-24 rounded-xl bg-white/20 animate-pulse" />
+              <div className="h-8 w-24 rounded-xl bg-white/20 animate-pulse" />
+              <div className="h-8 w-9 rounded-xl bg-white/20 animate-pulse" />
+              <div className="h-8 w-20 rounded-xl bg-white/20 animate-pulse" />
             </div>
           </div>
         </div>
 
-        {/* Official AJ&K Banner Skeleton */}
-        <div className="max-w-7xl mx-auto text-center py-8 px-4 flex flex-col items-center">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/25 border-4 border-[#d4c34a]/70 mb-4 animate-pulse" />
-          <div className="h-7 w-56 rounded-full bg-white/20 mb-3 animate-pulse" />
-          <div className="h-10 sm:h-12 w-80 sm:w-[28rem] rounded-2xl bg-white/25 mb-5 animate-pulse" />
-          <div className="h-11 w-72 sm:w-96 rounded-full bg-white/90 border-2 border-[#d4c34a] mb-3 animate-pulse" />
-          <div className="h-4 w-64 rounded-lg bg-white/20 mt-1 animate-pulse" />
+        {/* Compact Official AJ&K Banner Skeleton */}
+        <div className="max-w-7xl mx-auto text-center py-2.5 px-4 flex flex-col items-center gap-1.5">
+          <div className="h-6 w-72 sm:w-96 rounded-xl bg-white/25 animate-pulse" />
+          <div className="h-5 w-60 sm:w-80 rounded-full bg-white/80 border border-[#d4c34a] animate-pulse" />
         </div>
       </header>
     </div>

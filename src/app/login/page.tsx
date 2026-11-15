@@ -119,15 +119,7 @@ export default function LoginPage() {
         <div className="flex justify-end mb-2">
           <ThemeToggle variant="surface" />
         </div>
-        <div className="text-center mb-6">
-          <div className="w-16 h-16 rounded-full bg-[#f1f9f4] border-2 border-[#2d5f3e] p-2.5 flex items-center justify-center mx-auto mb-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/disability-support-icon.png"
-              alt="معاونت آئیکن"
-              className="w-full h-full object-contain"
-            />
-          </div>
+        <div className="text-center mb-5">
           <h1 className="text-3xl font-bold text-[#1e462b] nastaliq-heading">
             اکاؤنٹ میں لاگ ان کریں
           </h1>

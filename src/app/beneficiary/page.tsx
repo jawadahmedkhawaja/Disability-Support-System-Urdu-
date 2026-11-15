@@ -246,24 +246,24 @@ export default function BeneficiaryDashboardPage() {
         </div>
       )}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
         {/* Intro Line */}
-        <div className="bg-white border border-[#cfe8d6] rounded-2xl px-6 py-4 shadow-sm text-center">
-          <p className="text-gray-800 text-base sm:text-lg font-medium">
+        <div className="bg-white border border-[#cfe8d6] rounded-2xl px-5 py-3 shadow-sm text-center">
+          <p className="text-gray-800 text-sm sm:text-base font-medium">
             محکمہ سماجی بہبود حکومت آزاد جموں و کشمیر کی جانب سے معذور افراد کے لیے مفت معاون آلات کے لیے درخواستیں مطلوب ہیں۔ کسی بھی آلے پر کلک کر کے درخواست کا صفحہ کھولیں۔
           </p>
         </div>
 
         {/* FULL-WIDTH DESKTOP SECTION: دستیاب سامان (Clicking any item shifts to Resource Request Page!) */}
-        <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-6 sm:p-9 shadow-md">
-          <div className="text-center mb-7">
-            <div className="inline-flex items-center justify-center gap-3 border-b-2 border-[#a8d5ba] pb-3 px-12">
-              <span className="text-3xl text-[#2d5f3e]">♿</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1e462b] nastaliq-heading">
+        <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-5 sm:p-6 shadow-md">
+          <div className="text-center mb-5">
+            <div className="inline-flex items-center justify-center gap-2.5 border-b-2 border-[#a8d5ba] pb-2 px-10">
+              <span className="text-2xl text-[#2d5f3e]">♿</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
                 دستیاب سامان
               </h2>
             </div>
-            <p className="text-sm font-medium text-[#2d5f3e] mt-2">
+            <p className="text-sm font-medium text-[#2d5f3e] mt-1.5">
               کسی بھی معاون آلے پر کلک کریں تو آپ براہِ راست درخواست کے صفحے پر منتقل ہو جائیں گے
             </p>
           </div>

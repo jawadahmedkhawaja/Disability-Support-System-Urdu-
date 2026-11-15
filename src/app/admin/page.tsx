@@ -419,7 +419,7 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
         {/* Top Summary Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-5 text-center shadow-sm">

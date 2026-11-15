@@ -67,24 +67,24 @@ export function AjkHeader({
   return (
     <div className="w-full">
       {/* Main Full-Width Official AJ&K Green Header Banner */}
-      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-[6px] border-[#d4c34a] shadow-xl overflow-hidden">
+      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg overflow-hidden">
         <div className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top,_#ffffff_0%,_transparent_70%)]" />
 
         {/* Top User Bar (when logged in) */}
         {user && (
-          <div className="relative z-10 bg-black/25 backdrop-blur-md border-b border-white/15 px-4 sm:px-8 py-3">
-            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div className="relative z-10 bg-black/25 backdrop-blur-md border-b border-white/15 px-4 sm:px-6 py-2">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
               {/* Right side: User info */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/15 border border-[#d4c34a] flex items-center justify-center font-bold text-lg text-[#fcfbe9]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-full bg-white/15 border border-[#d4c34a] flex items-center justify-center font-bold text-base text-[#fcfbe9]">
                   {user.name.charAt(0)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-base sm:text-lg text-white">
+                    <span className="font-bold text-sm sm:text-base text-white">
                       {user.name}
                     </span>
-                    <span className="text-xs px-3 py-0.5 rounded-full bg-[#fcfbe9] text-[#1e462b] font-bold shadow-sm">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fcfbe9] text-[#1e462b] font-bold shadow-sm">
                       {user.role === "admin"
                         ? "ایڈمنسٹریٹر"
                         : user.role === "donor"
@@ -95,7 +95,7 @@ export function AjkHeader({
                     </span>
                   </div>
                   {user.username && (
-                    <p className="text-xs text-emerald-200">
+                    <p className="text-[11px] text-emerald-200 leading-tight">
                       یوزر نیم: <span className="font-mono">{user.username}</span>
                     </p>
                   )}
@@ -103,11 +103,11 @@ export function AjkHeader({
               </div>
 
               {/* Left side: Role-specific Navigation Links, Notifications, Logout */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {user.role === "admin" && pathname !== "/admin" && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-xl text-sm font-bold transition border border-white/25"
+                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>ایڈمن ڈیش بورڈ</span>
@@ -117,7 +117,7 @@ export function AjkHeader({
                 {user.role === "beneficiary" && pathname !== "/beneficiary" && (
                   <Link
                     href="/beneficiary"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-xl text-sm font-bold transition border border-white/25"
+                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     <span>دستیاب سامان اور ڈیش بورڈ</span>
@@ -127,7 +127,7 @@ export function AjkHeader({
                 {user.role === "beneficiary" && pathname !== "/beneficiary/request" && (
                   <Link
                     href="/beneficiary/request"
-                    className="inline-flex items-center gap-2 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition border border-[#d4c34a]"
+                    className="inline-flex items-center gap-1.5 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition border border-[#d4c34a]"
                   >
                     <Send className="w-4 h-4 text-[#2d5f3e]" />
                     <span>درخواست فارم</span>
@@ -137,7 +137,7 @@ export function AjkHeader({
                 {user.role === "donor" && pathname !== "/donate" && (
                   <Link
                     href="/donate"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-xl text-sm font-bold transition border border-white/25"
+                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     <span>عطیہ ڈیش بورڈ</span>
@@ -147,7 +147,7 @@ export function AjkHeader({
                 {user.role === "donor" && pathname !== "/donate/submit" && (
                   <Link
                     href="/donate/submit"
-                    className="inline-flex items-center gap-2 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition border border-[#d4c34a]"
+                    className="inline-flex items-center gap-1.5 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition border border-[#d4c34a]"
                   >
                     <Send className="w-4 h-4 text-[#2d5f3e]" />
                     <span>عطیہ فارم</span>
@@ -159,12 +159,12 @@ export function AjkHeader({
                 <button
                   type="button"
                   onClick={() => setShowNotifs(true)}
-                  className="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition"
+                  className="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition"
                   title="اطلاعات اور ایس ایم ایس الرٹس"
                 >
-                  <Bell className="w-5 h-5" />
+                  <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold shadow">
+                    <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[11px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow">
                       {unreadCount}
                     </span>
                   )}
@@ -173,7 +173,7 @@ export function AjkHeader({
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition"
+                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>لاگ آؤٹ</span>
@@ -183,40 +183,20 @@ export function AjkHeader({
           </div>
         )}
 
-        {/* Official AJ&K Banner Content */}
-        <div className="relative z-10 max-w-7xl mx-auto text-center py-8 px-4">
-          <div className="flex justify-center mb-4">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-3 shadow-xl border-4 border-[#d4c34a] flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/disability-support-icon.png"
-                alt="معذور افراد کی معاونت کا نشان"
-                className="w-full h-full object-contain"
-              />
-            </div>
-          </div>
-
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-5 py-1 rounded-full mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#d4c34a]" />
-            <p className="text-xl sm:text-2xl font-bold tracking-wide nastaliq-heading text-[#fcfbe9]">
-              حکومت آزاد جموں و کشمیر
-            </p>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#d4c34a]" />
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-bold mb-5 nastaliq-heading leading-tight drop-shadow-sm">
-            محکمہ سماجی بہبود و ترقی خواتین
+        {/* Compact Official AJ&K Banner Content (Logo kept only in browser tab bar) */}
+        <div className="relative z-10 max-w-7xl mx-auto text-center py-2.5 px-4 flex flex-col items-center gap-1">
+          <h1 className="text-lg sm:text-2xl font-bold nastaliq-heading text-white leading-snug">
+            حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
           </h1>
 
-          <div className="inline-block bg-white text-[#1e462b] rounded-full px-8 sm:px-10 py-2 shadow-lg border-2 border-[#d4c34a] mb-3">
-            <span className="text-lg sm:text-2xl font-bold nastaliq-heading">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-block bg-white text-[#1e462b] rounded-full px-4 py-0.5 shadow-sm border border-[#d4c34a] text-xs sm:text-sm font-bold nastaliq-heading">
               {subtitlePill}
             </span>
+            <span className="text-xs text-emerald-100 font-medium">
+              (آزاد جموں و کشمیر کے تمام اضلاع کے معذور افراد کے لیے)
+            </span>
           </div>
-
-          <p className="text-sm sm:text-base text-emerald-100 mt-1 font-medium">
-            (آزاد جموں و کشمیر کے تمام اضلاع کے معذور افراد کے لیے)
-          </p>
         </div>
       </header>
 

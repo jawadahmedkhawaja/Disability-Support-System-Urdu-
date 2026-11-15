@@ -63,47 +63,32 @@ export function PublicLandingPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f8f5] pb-16">
-      {/* Official Green Banner matching ui.jpeg */}
-      <header className="bg-gradient-to-b from-[#1e462b] via-[#265335] to-[#2d5f3e] text-white border-b-[6px] border-[#c8c653] shadow-lg">
-        <div className="max-w-4xl mx-auto flex justify-end px-4 pt-4">
-          <ThemeToggle variant="header" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center pb-8 pt-2 px-4">
-          <div className="flex justify-center mb-3">
-            <div className="w-20 h-20 rounded-full bg-white p-2.5 shadow-lg border-4 border-[#c8c653] flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/disability-support-icon.png"
-                alt="معذور افراد کی معاونت کا نشان"
-                className="w-full h-full object-contain"
-              />
-            </div>
+      {/* Compact Official Green Banner (Logo kept only in browser tab bar) */}
+      <header className="relative bg-gradient-to-b from-[#1e462b] via-[#265335] to-[#2d5f3e] text-white border-b-4 border-[#c8c653] shadow-md">
+        <div className="max-w-4xl mx-auto text-center py-3 px-4 relative flex flex-col items-center gap-1.5">
+          <div className="w-full flex justify-end sm:w-auto sm:absolute sm:left-4 sm:top-3">
+            <ThemeToggle variant="header" />
           </div>
 
-          <p className="text-xl sm:text-2xl font-bold nastaliq-heading text-[#fcfbe9] mb-1">
-            حکومت آزاد جموں و کشمیر
-          </p>
-
-          <h1 className="text-3xl sm:text-5xl font-bold mb-4 nastaliq-heading leading-tight">
-            محکمہ سماجی بہبود و ترقی خواتین
+          <h1 className="text-xl sm:text-2xl font-bold nastaliq-heading leading-snug text-white">
+            حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
           </h1>
 
-          <div className="inline-block bg-white text-[#1e462b] rounded-full px-8 sm:px-10 py-2 shadow-md mb-3">
-            <span className="text-lg sm:text-2xl font-bold nastaliq-heading">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-block bg-white text-[#1e462b] rounded-full px-4 py-0.5 shadow-sm text-xs sm:text-sm font-bold nastaliq-heading">
               معذور افراد کے لیے معاون آلات کی فراہمی
             </span>
+            <span className="text-xs text-emerald-100">
+              (صرف آزاد جموں و کشمیر کے تمام اضلاع کے لیے)
+            </span>
           </div>
-
-          <p className="text-sm sm:text-base text-emerald-100 mt-1">
-            (صرف آزاد جموں و کشمیر کے تمام اضلاع کے لیے)
-          </p>
         </div>
       </header>
 
-      {/* Main Content Container modeled after ui.jpeg */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
-        {/* Introductory Text from ui.jpeg */}
-        <p className="text-center text-gray-800 text-lg sm:text-2xl font-bold leading-relaxed px-2">
+      {/* Main Content Container */}
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 mt-4 space-y-5">
+        {/* Introductory Text */}
+        <p className="text-center text-gray-800 text-base sm:text-xl font-bold leading-relaxed px-2">
           محکمہ سماجی بہبود کی جانب سے آزاد جموں و کشمیر کے معذور افراد کے لیے مفت معاون آلات کے لیے درخواستیں مطلوب ہیں۔
         </p>
 

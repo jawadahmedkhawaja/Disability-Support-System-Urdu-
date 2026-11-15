@@ -88,17 +88,17 @@ export default function DonateDashboardPage() {
         subtitlePill="عطیہ دہندگان پورٹل — معذور افراد کے لیے معاون آلات کا عطیہ"
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
         {/* Full-Width Cards Grid: Clicking any item navigates to the Donating Form Page (/donate/submit) */}
-        <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-6 sm:p-9 shadow-md">
-          <div className="text-center mb-7">
-            <div className="inline-flex items-center justify-center gap-2.5 border-b-2 border-[#b8dcc6] pb-2.5 px-10">
+        <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-5 sm:p-6 shadow-md">
+          <div className="text-center mb-5">
+            <div className="inline-flex items-center justify-center gap-2.5 border-b-2 border-[#b8dcc6] pb-2 px-10">
               <span className="text-2xl text-[#2d5f3e]">♿</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1e462b] nastaliq-heading">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
                 عطیہ کرنے کے لیے معاون آلہ منتخب کریں
               </h2>
             </div>
-            <p className="text-sm font-medium text-[#2d5f3e] mt-2">
+            <p className="text-sm font-medium text-[#2d5f3e] mt-1.5">
               کسی بھی کارڈ پر کلک کریں تو آپ عطیہ فارم کے صفحے پر منتقل ہو جائیں گے
             </p>
           </div>
