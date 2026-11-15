@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AjkHeader, HeaderUser, NotificationItem } from "@/components/AjkHeader";
 import { ResourceIcon } from "@/components/ResourceIcons";
+import { AdminDashboardSkeleton } from "@/components/SkeletonLoader";
 import {
   CheckCircle2,
   XCircle,
@@ -295,11 +296,7 @@ export default function AdminDashboardPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center text-xl font-bold text-[#2d5f3e]">
-        لوڈ ہو رہا ہے...
-      </div>
-    );
+    return <AdminDashboardSkeleton />;
   }
 
   return (

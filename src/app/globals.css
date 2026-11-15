@@ -32,6 +32,13 @@ body {
   line-height: 1.95;
   word-spacing: 1px;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0b1610;
+  color: #ecfdf5;
 }
 
 button,
@@ -47,6 +54,118 @@ textarea {
   letter-spacing: 0;
 }
 
+/* Skeleton Loader Shimmer Animation */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(219, 236, 225, 0.65) 25%,
+    rgba(241, 249, 244, 0.95) 50%,
+    rgba(219, 236, 225, 0.65) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+html.dark .skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(20, 48, 33, 0.75) 25%,
+    rgba(34, 77, 53, 0.95) 50%,
+    rgba(20, 48, 33, 0.75) 75%
+  );
+}
+
+/* Dark Mode Theme Overrides across Portal Surfaces */
+html.dark .bg-\[\#f4f8f5\],
+html.dark .bg-\[\#eef5f0\] {
+  background-color: #0b1610 !important;
+}
+
+html.dark .from-\[\#eef5f0\] {
+  --tw-gradient-from: #0b1610 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(11 22 16 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .to-white {
+  --tw-gradient-to: #0f1f16 var(--tw-gradient-to-position) !important;
+}
+
+html.dark .bg-white {
+  background-color: #13251b !important;
+  color: #ecfdf5;
+}
+
+html.dark .bg-\[\#f1f9f4\],
+html.dark .bg-\[\#eaf5ee\],
+html.dark .bg-\[\#f8fbf9\],
+html.dark .bg-\[\#f4fbf7\] {
+  background-color: #172e21 !important;
+}
+
+html.dark .bg-\[\#fcfbe9\] {
+  background-color: #252213 !important;
+  color: #fef9c3;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #182c20 !important;
+}
+
+html.dark .border-\[\#cfe8d6\],
+html.dark .border-\[\#b5dcc0\],
+html.dark .border-\[\#b8dcc6\],
+html.dark .border-\[\#a8d5ba\],
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-white {
+  border-color: #264a34 !important;
+}
+
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: #ecfdf5 !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #a7f3d0 !important;
+}
+
+html.dark .text-\[\#1e462b\] {
+  color: #d1fae5 !important;
+}
+
+html.dark .text-\[\#2d5f3e\],
+html.dark .text-\[\#338a4e\] {
+  color: #6ee7b7 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f1f16 !important;
+  color: #ecfdf5 !important;
+  border-color: #2b543b !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6ee7b7 !important;
+  opacity: 0.65;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -55,7 +174,13 @@ textarea {
 ::-webkit-scrollbar-track {
   background: #f1f9f4;
 }
+html.dark ::-webkit-scrollbar-track {
+  background: #0f1f16;
+}
 ::-webkit-scrollbar-thumb {
   background: #2d5f3e;
   border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #338a4e;
 }

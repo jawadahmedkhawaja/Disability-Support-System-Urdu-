@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین | معاون آلات و عطیات سسٹم",
@@ -18,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ur" dir="rtl">
+    <html lang="ur" dir="rtl" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/disability-support-icon.png" type="image/png" />
         <link
@@ -29,9 +30,25 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/jameel-noori-nastaliq-kasheeda@1.1.0/jameel-noori-nastaliq-kasheeda.min.css"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('ajk_sw_theme');
+                  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body className="min-h-screen bg-[#f4f8f5] text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white font-urdu">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

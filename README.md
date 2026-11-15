@@ -19,6 +19,8 @@ Persons with disabilities across the districts of Azad Jammu & Kashmir require t
 - **Donor-to-Beneficiary Traceability**: Donors can contribute physical resources or monetary funds (`PKR`) and track exactly which verified beneficiaries received assistive devices linked to their contributions.
 - **Inventory Integrity & Return Lifecycle**: Prevents over-allocation when `quantity_available` is insufficient, automatically increments stock when physical donations are accepted or procured from monetary funds, and handles returned items (`reusable`, `damaged`, `lost`) by restoring `reusable` stock automatically.
 - **Automated In-App & SMS-Style Notifications**: Sends real-time Urdu alerts for account verification decisions, donation reviews, request approvals/rejections, resource issuance/collection instructions, and return confirmations.
+- **Light / Dark Theme Switcher (`روشن موڈ / ڈارک موڈ`)**: Persistent theme switcher across the header, public landing page, and authentication screens with emerald-slate dark mode styling.
+- **Shimmering Skeleton Loaders**: Role-specific and form-specific skeleton loading states (`BeneficiaryDashboardSkeleton`, `DonorDashboardSkeleton`, `FormPageSkeleton`, `AdminDashboardSkeleton`) during data fetching and route transitions.
 - **Multi-Layer Input Validation & Security**: Enforces both client-side and server-side validations on Login (`/login`) and Signup (`/signup`), coupled with `bcryptjs` password hashing and HTTP-only `jose` JWT session cookies (`ajk_sw_token`).
 
 ---
@@ -458,14 +460,17 @@ sequenceDiagram
 │   │   ├── donate/                    # Donor Dashboard (/donate) & Contribution Form (/donate/submit)
 │   │   ├── login/                     # Centered Login Page with validation (/login)
 │   │   ├── signup/                    # Centered Signup Page with validation (/signup)
-│   │   ├── globals.css                # Global styles, RTL rules & Jameel Noori Nastaleeq typography
+│   │   ├── globals.css                # Global styles, RTL rules, dark mode & skeleton shimmer animations
 │   │   ├── icon.png                   # App Router favicon
-│   │   ├── layout.tsx                 # Root RTL Urdu layout (`lang="ur" dir="rtl"`)
+│   │   ├── layout.tsx                 # Root RTL Urdu layout (`lang="ur" dir="rtl"`) with ThemeProvider
+│   │   ├── loading.tsx                # App Router route-transition skeleton loader
 │   │   └── page.tsx                   # Root entry (renders PublicLandingPage or redirects by role)
 │   ├── components/
-│   │   ├── AjkHeader.tsx              # Official AJ&K green-and-gold header & notifications drawer
+│   │   ├── AjkHeader.tsx              # Official AJ&K green-and-gold header, theme toggle & notifications drawer
 │   │   ├── PublicLandingPage.tsx      # Public landing page with assistive catalog & eligibility terms
-│   │   └── ResourceIcons.tsx          # Custom SVG icons for all 8 assistive device categories
+│   │   ├── ResourceIcons.tsx          # Custom SVG icons for all 8 assistive device categories
+│   │   ├── SkeletonLoader.tsx         # Shimmering skeleton loaders for dashboards and forms
+│   │   └── ThemeProvider.tsx          # Light/Dark mode context provider and ThemeToggle button
 │   └── lib/
 │       ├── auth.ts                    # JWT creation, verification & RBAC session helpers
 │       └── prisma.ts                  # Prisma client singleton with Vercel `/tmp/dev.db` auto-seeding

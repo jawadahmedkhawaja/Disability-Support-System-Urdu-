@@ -12,6 +12,7 @@ import {
   Eye,
   EyeOff,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 interface LoginErrors {
   username?: string;
@@ -115,6 +116,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-[#cfe8d6] p-6 sm:p-8">
+        <div className="flex justify-end mb-2">
+          <ThemeToggle variant="surface" />
+        </div>
         <div className="text-center mb-6">
           <div className="w-16 h-16 rounded-full bg-[#f1f9f4] border-2 border-[#2d5f3e] p-2.5 flex items-center justify-center mx-auto mb-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}

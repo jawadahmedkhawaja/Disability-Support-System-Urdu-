@@ -12,6 +12,7 @@ import {
   Send,
   X,
 } from "lucide-react";
+import { ThemeToggle } from "./ThemeProvider";
 
 export interface HeaderUser {
   user_id: number;
@@ -152,6 +153,8 @@ export function AjkHeader({
                     <span>عطیہ فارم</span>
                   </Link>
                 )}
+
+                <ThemeToggle variant="header" />
 
                 <button
                   type="button"

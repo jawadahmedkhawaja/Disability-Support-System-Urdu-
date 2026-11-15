@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ResourceIcon } from "./ResourceIcons";
 import { LogIn, UserPlus, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeProvider";
 
 interface PublicResourceItem {
   resource_id: number;
@@ -64,7 +65,10 @@ export function PublicLandingPage() {
     <div className="min-h-screen bg-[#f4f8f5] pb-16">
       {/* Official Green Banner matching ui.jpeg */}
       <header className="bg-gradient-to-b from-[#1e462b] via-[#265335] to-[#2d5f3e] text-white border-b-[6px] border-[#c8c653] shadow-lg">
-        <div className="max-w-4xl mx-auto text-center py-8 px-4">
+        <div className="max-w-4xl mx-auto flex justify-end px-4 pt-4">
+          <ThemeToggle variant="header" />
+        </div>
+        <div className="max-w-4xl mx-auto text-center pb-8 pt-2 px-4">
           <div className="flex justify-center mb-3">
             <div className="w-20 h-20 rounded-full bg-white p-2.5 shadow-lg border-4 border-[#c8c653] flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}

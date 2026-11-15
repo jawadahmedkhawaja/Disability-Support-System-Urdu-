@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AjkHeader, HeaderUser, NotificationItem } from "@/components/AjkHeader";
 import { ResourceIcon } from "@/components/ResourceIcons";
+import { FormPageSkeleton } from "@/components/SkeletonLoader";
 import {
   CheckCircle2,
   XCircle,
@@ -138,11 +139,7 @@ function DonateSubmitContent() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center text-xl font-bold text-[#2d5f3e]">
-        لوڈ ہو رہا ہے...
-      </div>
-    );
+    return <FormPageSkeleton />;
   }
 
   return (
@@ -347,13 +344,7 @@ function DonateSubmitContent() {
 
 export default function DonateSubmitPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center text-xl font-bold text-[#2d5f3e]">
-          لوڈ ہو رہا ہے...
-        </div>
-      }
-    >
+    <Suspense fallback={<FormPageSkeleton />}>
       <DonateSubmitContent />
     </Suspense>
   );
