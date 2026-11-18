@@ -89,7 +89,7 @@ export function ThemeToggle({
         onClick={toggleTheme}
         title={isDark ? "روشن موڈ فعال کریں (Light Mode)" : "ڈارک موڈ فعال کریں (Dark Mode)"}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-[#cfe8d6] dark:border-emerald-700/70 bg-[#f1f9f4] dark:bg-emerald-950/80 text-[#1e462b] dark:text-emerald-100 hover:bg-[#e1f2e7] dark:hover:bg-emerald-900/80 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-[#cfe8d6] dark:border-emerald-700/70 bg-[#f1f9f4] dark:bg-emerald-950/80 text-[#1e462b] dark:text-emerald-100 hover:bg-[#e1f2e7] dark:hover:bg-emerald-900/80 text-sm font-bold shadow-sm transition-all cursor-pointer ${className}`}
       >
         {isDark ? (
           <>
@@ -112,7 +112,7 @@ export function ThemeToggle({
       onClick={toggleTheme}
       title={isDark ? "روشن موڈ فعال کریں (Light Mode)" : "ڈارک موڈ فعال کریں (Dark Mode)"}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-sm font-bold shadow-xs transition-all cursor-pointer whitespace-nowrap ${className}`}
     >
       {isDark ? (
         <>

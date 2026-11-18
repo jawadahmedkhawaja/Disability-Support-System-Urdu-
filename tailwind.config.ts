@@ -9,6 +9,17 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.7" }],
+        sm: ["0.95rem", { lineHeight: "1.75" }],
+        base: ["1.125rem", { lineHeight: "1.85" }],
+        lg: ["1.25rem", { lineHeight: "1.8" }],
+        xl: ["1.4rem", { lineHeight: "1.7" }],
+        "2xl": ["1.65rem", { lineHeight: "1.6" }],
+        "3xl": ["1.95rem", { lineHeight: "1.5" }],
+        "4xl": ["2.45rem", { lineHeight: "1.4" }],
+        "5xl": ["2.8rem", { lineHeight: "1.35" }],
+      },
       colors: {
         kp: {
           green: "#2d5f3e",

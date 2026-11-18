@@ -210,7 +210,7 @@ export default function BeneficiaryDashboardPage() {
             ) : (
               <XCircle className="w-6 h-6 shrink-0 text-red-200" />
             )}
-            <p className="text-sm font-bold">{toast.text}</p>
+            <p className="text-base font-bold">{toast.text}</p>
           </div>
         </div>
       )}
@@ -249,7 +249,7 @@ export default function BeneficiaryDashboardPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
         {/* Intro Line */}
         <div className="bg-white border border-[#cfe8d6] rounded-2xl px-5 py-3 shadow-sm text-center">
-          <p className="text-gray-800 text-sm sm:text-base font-medium">
+          <p className="text-gray-800 text-base font-medium">
             محکمہ سماجی بہبود حکومت آزاد جموں و کشمیر کی جانب سے معذور افراد کے لیے مفت معاون آلات کے لیے درخواستیں مطلوب ہیں۔ کسی بھی آلے پر کلک کر کے درخواست کا صفحہ کھولیں۔
           </p>
         </div>
@@ -258,17 +258,17 @@ export default function BeneficiaryDashboardPage() {
         <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-5 sm:p-6 shadow-md">
           <div className="text-center mb-5">
             <div className="inline-flex items-center justify-center gap-2.5 border-b-2 border-[#a8d5ba] pb-2 px-10">
-              <span className="text-2xl text-[#2d5f3e]">♿</span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
+              <span className="text-xl text-[#2d5f3e]">♿</span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading">
                 دستیاب سامان
               </h2>
             </div>
-            <p className="text-sm font-medium text-[#2d5f3e] mt-1.5">
+            <p className="text-base font-medium text-[#2d5f3e] mt-1.5">
               کسی بھی معاون آلے پر کلک کریں تو آپ براہِ راست درخواست کے صفحے پر منتقل ہو جائیں گے
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {resources.map((res) => {
               const available = res.quantity_available > 0;
               return (
@@ -286,11 +286,11 @@ export default function BeneficiaryDashboardPage() {
                       className="w-10 h-10 text-[#338a4e] group-hover:text-white transition-colors"
                     />
                   </div>
-                  <span className="text-2xl font-bold text-gray-900 nastaliq-heading">
+                  <span className="text-lg sm:text-xl font-bold text-gray-900 nastaliq-heading">
                     {res.resource_name}
                   </span>
                   <span
-                    className={`mt-2.5 text-xs px-3.5 py-1 rounded-full font-bold ${
+                    className={`mt-2.5 text-sm px-3.5 py-1 rounded-full font-bold ${
                       available
                         ? "bg-[#f1f9f4] text-[#2d5f3e] border border-[#cfe8d6]"
                         : "bg-red-50 text-red-700 border border-red-200"
@@ -300,9 +300,9 @@ export default function BeneficiaryDashboardPage() {
                       ? `دستیاب تعداد: ${res.quantity_available} عدد`
                       : "اس وقت دستیاب نہیں"}
                   </span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2d5f3e] group-hover:underline">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#2d5f3e] group-hover:underline">
                     <span>درخواست کے لیے کلک کریں</span>
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-4 h-4" />
                   </span>
                 </button>
               );
@@ -328,7 +328,7 @@ export default function BeneficiaryDashboardPage() {
                   <Clock className="w-9 h-9 text-amber-700 shrink-0" />
                 )}
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 nastaliq-heading">
+                  <h3 className="text-xl font-bold text-gray-900 nastaliq-heading">
                     اہلیت اور دستاویزات کی تصدیق:{" "}
                     <span
                       className={
@@ -342,7 +342,7 @@ export default function BeneficiaryDashboardPage() {
                         : "زیرِ التواء (دستاویزات کی تصاویر اپ لوڈ کریں)"}
                     </span>
                   </h3>
-                  <p className="text-sm text-gray-700 mt-0.5">
+                  <p className="text-base text-gray-700 mt-0.5">
                     {user?.is_verified
                       ? "آپ کے معذوری سرٹیفکیٹ اور شناختی کارڈ کی تصاویر ایڈمنسٹریٹر کی جانب سے تصدیق شدہ ہیں۔ اوپر کسی بھی آلے پر کلک کر کے درخواست دیں۔"
                       : verifications.some((v) => v.status === "pending")
@@ -372,7 +372,7 @@ export default function BeneficiaryDashboardPage() {
                         <span className="font-bold text-[#1e462b] text-base">
                           یہاں کلک کر کے دستاویزات کی تصاویر منتخب کریں
                         </span>
-                        <span className="text-xs text-gray-600 mt-1">
+                        <span className="text-sm text-gray-600 mt-1">
                           سوشل ویلفیئر معذوری سرٹیفکیٹ اور قومی شناختی کارڈ یا فارم &quot;ب&quot; کی تصاویر (JPG, PNG) منتخب کریں
                         </span>
                         <input
@@ -388,7 +388,7 @@ export default function BeneficiaryDashboardPage() {
                     {/* Selected Image Thumbnails Preview */}
                     {uploadedImages.length > 0 && (
                       <div className="space-y-2">
-                        <p className="text-xs font-bold text-[#2d5f3e]">
+                        <p className="text-sm font-bold text-[#2d5f3e]">
                           منتخب کردہ تصاویر ({uploadedImages.length}):
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -430,7 +430,7 @@ export default function BeneficiaryDashboardPage() {
                     <button
                       type="submit"
                       disabled={submittingVer}
-                      className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 text-white px-6 py-3.5 rounded-2xl font-bold text-base shadow-md transition"
+                      className="w-full bg-gradient-to-l from-[#1e462b] to-[#2d5f3e] hover:brightness-110 text-white px-6 py-3.5 rounded-2xl font-bold text-lg shadow-md transition"
                     >
                       {submittingVer
                         ? "تصاویر اپ لوڈ ہو رہی ہیں..."
@@ -442,7 +442,7 @@ export default function BeneficiaryDashboardPage() {
               {/* Previously Submitted Verifications & Their Uploaded Pictures */}
               {verifications.length > 0 && (
                 <div className="mt-7 pt-6 border-t border-gray-200 space-y-4">
-                  <h5 className="font-bold text-base text-[#1e462b]">
+                  <h5 className="font-bold text-lg text-[#1e462b]">
                     آپ کی جمع کروائی گئی دستاویزات کی تصاویر:
                   </h5>
                   {verifications.map((v) => {
@@ -453,11 +453,11 @@ export default function BeneficiaryDashboardPage() {
                         className="p-4 rounded-2xl bg-[#f8fbf9] border border-[#cfe8d6] space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-bold text-gray-900 text-sm">
+                          <p className="font-bold text-gray-900 text-base">
                             دستاویزات کی تصاویر (#{v.verification_id})
                           </p>
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            className={`px-3 py-1 rounded-full text-sm font-bold ${
                               v.status === "approved"
                                 ? "bg-emerald-100 text-emerald-800"
                                 : v.status === "rejected"
@@ -473,7 +473,7 @@ export default function BeneficiaryDashboardPage() {
                           </span>
                         </div>
                         {v.notes && (
-                          <p className="text-xs text-gray-600">
+                          <p className="text-sm text-gray-600">
                             ایڈمن ریمارکس: {v.notes}
                           </p>
                         )}
@@ -491,7 +491,7 @@ export default function BeneficiaryDashboardPage() {
                                 alt={`دستاویز ${i + 1}`}
                                 className="w-full h-full object-cover group-hover:scale-105 transition"
                               />
-                              <span className="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded">
+                              <span className="absolute bottom-1 right-1 bg-black/60 text-white text-xs px-2 py-0.5 rounded">
                                 تصویر #{i + 1} دیکھیں
                               </span>
                             </button>
@@ -511,7 +511,7 @@ export default function BeneficiaryDashboardPage() {
             <section className="bg-[#fcfbe9] border-r-[6px] border-[#d4c34a] rounded-3xl p-6 sm:p-7 shadow-md">
               <div className="flex items-center gap-2.5 mb-4 border-b border-[#d4c34a]/40 pb-3">
                 <span className="text-[#6d6523] font-bold text-xl">☰</span>
-                <h3 className="text-2xl font-bold text-gray-800 nastaliq-heading">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-800 nastaliq-heading">
                   اہم شرائط اور اہلیت
                 </h3>
               </div>
@@ -546,6 +546,49 @@ export default function BeneficiaryDashboardPage() {
               </ul>
             </section>
 
+            {/* In-App Notifications Card for Verification & Resource Requests */}
+            <section className="bg-white border-2 border-[#338a4e] rounded-3xl p-6 sm:p-7 shadow-md">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-[#cfe8d6] pb-3">
+                <h3 className="text-xl font-bold text-[#1e462b] nastaliq-heading">
+                  🔔 اطلاعات اور اپ ڈیٹس
+                </h3>
+                <span className="bg-[#f1f9f4] text-[#1e462b] border border-[#338a4e] px-3 py-0.5 rounded-full text-sm font-bold">
+                  کل اطلاعات: {notifications.length}
+                </span>
+              </div>
+
+              {notifications.length === 0 ? (
+                <p className="text-gray-500 text-base">
+                  ابھی تک کوئی اطلاع موجود نہیں ہے۔
+                </p>
+              ) : (
+                <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+                  {notifications.map((n) => (
+                    <div
+                      key={n.notification_id}
+                      className={`p-4 rounded-2xl border space-y-1.5 ${
+                        n.is_read
+                          ? "bg-gray-50 border-gray-200"
+                          : "bg-[#f1f9f4] border-2 border-[#338a4e] shadow-xs"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-bold text-[#1e462b] text-base">
+                          {n.title}
+                        </p>
+                        <span className="text-sm text-gray-500 shrink-0">
+                          {new Date(n.created_at).toLocaleDateString("ur-PK")}
+                        </span>
+                      </div>
+                      <p className="text-base text-gray-800 leading-relaxed">
+                        {n.message}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
             {/* My Requests & Issued Items */}
             <section className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-6 sm:p-7 shadow-md">
               <div className="flex items-center gap-2 mb-4 border-b border-gray-100 pb-3">
@@ -556,7 +599,7 @@ export default function BeneficiaryDashboardPage() {
               </div>
 
               {requests.length === 0 ? (
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-500 text-base">
                   ابھی تک کوئی درخواست جمع نہیں کروائی گئی۔
                 </p>
               ) : (
@@ -567,15 +610,15 @@ export default function BeneficiaryDashboardPage() {
                       className="bg-[#f8fbf9] p-4 rounded-2xl border border-[#cfe8d6] flex items-center justify-between gap-3"
                     >
                       <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-gray-900 text-base">
                           {req.resource?.resource_name} ({req.quantity} عدد)
                         </p>
                         {req.notes && (
-                          <p className="text-xs text-gray-600 mt-0.5">{req.notes}</p>
+                          <p className="text-sm text-gray-600 mt-0.5">{req.notes}</p>
                         )}
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+                        className={`px-3 py-1 rounded-full text-sm font-bold shrink-0 ${
                           req.status === "fulfilled"
                             ? "bg-[#2d5f3e] text-white"
                             : req.status === "approved"
@@ -600,13 +643,13 @@ export default function BeneficiaryDashboardPage() {
 
               {issues.length > 0 && (
                 <div className="mt-5 pt-4 border-t border-gray-100 space-y-2">
-                  <p className="text-sm font-bold text-[#2d5f3e]">
+                  <p className="text-base font-bold text-[#2d5f3e]">
                     وصول شدہ / جاری کردہ آلات:
                   </p>
                   {issues.map((iss) => (
                     <div
                       key={iss.issue_id}
-                      className="bg-[#f1f9f4] p-3.5 rounded-2xl border border-[#338a4e] text-xs flex items-center justify-between"
+                      className="bg-[#f1f9f4] p-3.5 rounded-2xl border border-[#338a4e] text-sm flex items-center justify-between"
                     >
                       <span className="font-bold text-gray-900">
                         {iss.resource?.resource_name} — {iss.quantity} عدد

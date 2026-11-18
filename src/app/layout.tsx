@@ -47,8 +47,25 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#f4f8f5] text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white font-urdu">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen text-gray-900 antialiased selection:bg-[#2d5f3e] selection:text-white font-urdu relative">
+        {/* Full-Screen Fixed AJ&K Neelum Valley Background Image */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/ajk-background.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="site-bg-overlay absolute inset-0 bg-white/25 dark:bg-black/60 transition-colors duration-300" />
+        </div>
+
+        {/* Main Portal Content Above Background */}
+        <div className="relative z-10 min-h-screen">
+          <ThemeProvider>{children}</ThemeProvider>
+        </div>
       </body>
     </html>
   );

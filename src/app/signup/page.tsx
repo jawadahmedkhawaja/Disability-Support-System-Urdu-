@@ -199,13 +199,13 @@ export default function SignupPage() {
           <ThemeToggle variant="surface" />
         </div>
         <div className="text-center mb-4">
-          <h1 className="text-3xl font-bold text-[#1e462b] nastaliq-heading">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
             نیا اکاؤنٹ بنائیں (سائن اپ)
           </h1>
         </div>
 
         {error && (
-          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-sm font-bold flex items-center gap-2">
+          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-base font-bold flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{error}</span>
           </div>
@@ -220,7 +220,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setRole("beneficiary")}
-                className={`p-3 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                className={`p-3 rounded-2xl border-2 font-bold text-base flex items-center justify-center gap-2 transition-all ${
                   role === "beneficiary"
                     ? "border-[#2d5f3e] bg-[#f1f9f4] text-[#1e462b]"
                     : "border-gray-200 text-gray-600 hover:border-gray-300"
@@ -232,7 +232,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setRole("donor")}
-                className={`p-3 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                className={`p-3 rounded-2xl border-2 font-bold text-base flex items-center justify-center gap-2 transition-all ${
                   role === "donor"
                     ? "border-[#2d5f3e] bg-[#f1f9f4] text-[#1e462b]"
                     : "border-gray-200 text-gray-600 hover:border-gray-300"
@@ -245,7 +245,7 @@ export default function SignupPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-gray-800 mb-1">
+            <label className="block text-base font-bold text-gray-800 mb-1">
               مکمل نام <span className="text-red-600">*</span>
             </label>
             <input
@@ -271,14 +271,14 @@ export default function SignupPage() {
                 }));
               }}
               placeholder="مثال: احمد علی کشمیری"
-              className={`w-full rounded-xl border-2 px-4 py-2.5 text-sm focus:outline-none transition ${getInputBorderClass(
+              className={`w-full rounded-xl border-2 px-4 py-2.5 text-base focus:outline-none transition ${getInputBorderClass(
                 "name",
                 name
               )}`}
             />
             {touched.name && fieldErrors.name && (
-              <p className="mt-1 text-xs font-bold text-red-600 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <p className="mt-1 text-sm font-bold text-red-600 flex items-center gap-1">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{fieldErrors.name}</span>
               </p>
             )}
@@ -286,11 +286,11 @@ export default function SignupPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1">
+              <label className="block text-base font-bold text-gray-800 mb-1">
                 یوزر نیم (Username) <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <UserCheck className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3" />
+                <UserCheck className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3.5" />
                 <input
                   type="text"
                   required
@@ -315,26 +315,26 @@ export default function SignupPage() {
                     }));
                   }}
                   placeholder="ahmad_ajk"
-                  className={`w-full rounded-xl border-2 pr-9 pl-4 py-2.5 text-left text-sm focus:outline-none transition ${getInputBorderClass(
+                  className={`w-full rounded-xl border-2 pr-9 pl-4 py-2.5 text-left text-base focus:outline-none transition ${getInputBorderClass(
                     "regUsername",
                     regUsername
                   )}`}
                 />
               </div>
               {touched.regUsername && fieldErrors.regUsername && (
-                <p className="mt-1 text-xs font-bold text-red-600 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <p className="mt-1 text-sm font-bold text-red-600 flex items-center gap-1">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{fieldErrors.regUsername}</span>
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1">
+              <label className="block text-base font-bold text-gray-800 mb-1">
                 موبائل نمبر <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3" />
+                <Phone className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3.5" />
                 <input
                   type="tel"
                   required
@@ -350,15 +350,15 @@ export default function SignupPage() {
                     }));
                   }}
                   placeholder="0300-1234567"
-                  className={`w-full rounded-xl border-2 pr-9 pl-4 py-2.5 text-left text-sm focus:outline-none transition ${getInputBorderClass(
+                  className={`w-full rounded-xl border-2 pr-9 pl-4 py-2.5 text-left text-base focus:outline-none transition ${getInputBorderClass(
                     "phone",
                     phone
                   )}`}
                 />
               </div>
               {touched.phone && fieldErrors.phone && (
-                <p className="mt-1 text-xs font-bold text-red-600 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <p className="mt-1 text-sm font-bold text-red-600 flex items-center gap-1">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{fieldErrors.phone}</span>
                 </p>
               )}
@@ -367,11 +367,11 @@ export default function SignupPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1">
+              <label className="block text-base font-bold text-gray-800 mb-1">
                 پاس ورڈ <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3" />
+                <Lock className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3.5" />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -396,7 +396,7 @@ export default function SignupPage() {
                     }));
                   }}
                   placeholder="Pass123"
-                  className={`w-full rounded-xl border-2 pr-9 pl-9 py-2.5 text-left text-sm focus:outline-none transition ${getInputBorderClass(
+                  className={`w-full rounded-xl border-2 pr-9 pl-9 py-2.5 text-left text-base focus:outline-none transition ${getInputBorderClass(
                     "regPassword",
                     regPassword
                   )}`}
@@ -404,7 +404,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute left-3 top-3 text-gray-500 hover:text-[#2d5f3e]"
+                  className="absolute left-3 top-3.5 text-gray-500 hover:text-[#2d5f3e]"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -414,19 +414,19 @@ export default function SignupPage() {
                 </button>
               </div>
               {touched.regPassword && fieldErrors.regPassword && (
-                <p className="mt-1 text-xs font-bold text-red-600 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <p className="mt-1 text-sm font-bold text-red-600 flex items-center gap-1">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{fieldErrors.regPassword}</span>
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1">
+              <label className="block text-base font-bold text-gray-800 mb-1">
                 پاس ورڈ کی تصدیق <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3" />
+                <Lock className="w-4 h-4 text-[#2d5f3e] absolute right-3.5 top-3.5" />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -454,7 +454,7 @@ export default function SignupPage() {
                     }));
                   }}
                   placeholder="دوبارہ درج کریں"
-                  className={`w-full rounded-xl border-2 pr-9 pl-9 py-2.5 text-left text-sm focus:outline-none transition ${getInputBorderClass(
+                  className={`w-full rounded-xl border-2 pr-9 pl-9 py-2.5 text-left text-base focus:outline-none transition ${getInputBorderClass(
                     "confirmPassword",
                     confirmPassword
                   )}`}
@@ -462,12 +462,12 @@ export default function SignupPage() {
                 {touched.confirmPassword &&
                   !fieldErrors.confirmPassword &&
                   confirmPassword.length > 0 && (
-                    <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3" />
+                    <CheckCircle2 className="w-4 h-4 text-[#2d5f3e] absolute left-3 top-3.5" />
                   )}
               </div>
               {touched.confirmPassword && fieldErrors.confirmPassword && (
-                <p className="mt-1 text-xs font-bold text-red-600 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <p className="mt-1 text-sm font-bold text-red-600 flex items-center gap-1">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{fieldErrors.confirmPassword}</span>
                 </p>
               )}

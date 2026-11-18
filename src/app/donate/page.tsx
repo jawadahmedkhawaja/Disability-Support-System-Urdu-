@@ -93,12 +93,12 @@ export default function DonateDashboardPage() {
         <section className="bg-[#f1f9f4] border-2 border-[#cfe8d6] rounded-3xl p-5 sm:p-6 shadow-md">
           <div className="text-center mb-5">
             <div className="inline-flex items-center justify-center gap-2.5 border-b-2 border-[#b8dcc6] pb-2 px-10">
-              <span className="text-2xl text-[#2d5f3e]">♿</span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
+              <span className="text-xl text-[#2d5f3e]">♿</span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading">
                 عطیہ کرنے کے لیے معاون آلہ منتخب کریں
               </h2>
             </div>
-            <p className="text-sm font-medium text-[#2d5f3e] mt-1.5">
+            <p className="text-base font-medium text-[#2d5f3e] mt-1.5">
               کسی بھی کارڈ پر کلک کریں تو آپ عطیہ فارم کے صفحے پر منتقل ہو جائیں گے
             </p>
           </div>
@@ -119,12 +119,12 @@ export default function DonateDashboardPage() {
                     className="w-10 h-10 text-[#338a4e] group-hover:text-white transition-colors"
                   />
                 </div>
-                <span className="text-2xl font-bold text-gray-900 nastaliq-heading">
+                <span className="text-lg sm:text-xl font-bold text-gray-900 nastaliq-heading">
                   {res.resource_name}
                 </span>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2d5f3e] group-hover:underline">
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#2d5f3e] group-hover:underline">
                   <span>عطیہ کرنے کے لیے کلک کریں</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-4 h-4" />
                 </span>
               </button>
             ))}
@@ -134,11 +134,11 @@ export default function DonateDashboardPage() {
               <div className="w-16 h-16 rounded-2xl bg-amber-100/80 flex items-center justify-center mb-3">
                 <Banknote className="w-10 h-10 text-amber-700" />
               </div>
-              <span className="text-2xl font-bold text-gray-900 nastaliq-heading">
+              <span className="text-lg sm:text-xl font-bold text-gray-900 nastaliq-heading">
                 نقد رقم کا عطیہ (Cash)
               </span>
-              <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs px-4 py-1 rounded-full bg-amber-100 text-amber-900 border border-[#d4c34a] font-bold">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="mt-2.5 inline-flex items-center gap-1.5 text-sm px-4 py-1 rounded-full bg-amber-100 text-amber-900 border border-[#d4c34a] font-bold">
+                <Clock className="w-4 h-4" />
                 <span>Coming Soon — جلد آ رہا ہے</span>
               </span>
             </div>
@@ -149,13 +149,13 @@ export default function DonateDashboardPage() {
         <section className="bg-[#fcfbe9] border-r-[6px] border-[#d4c34a] rounded-3xl p-6 sm:p-8 shadow-md">
           <div className="flex items-center gap-2.5 mb-5 border-b border-[#d4c34a]/40 pb-3">
             <HeartHandshake className="w-6 h-6 text-[#2d5f3e]" />
-            <h3 className="text-2xl font-bold text-gray-800 nastaliq-heading">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 nastaliq-heading">
               میرے عطیات اور مستحقین کو تفویض کردہ سامان کا ریکارڈ
             </h3>
           </div>
 
           {donations.length === 0 ? (
-            <p className="text-gray-600 text-sm">
+            <p className="text-gray-600 text-base">
               ابھی تک آپ کی جانب سے کوئی عطیہ درج نہیں کیا گیا۔ اوپر کسی بھی آلے کے کارڈ پر کلک کر کے عطیہ جمع کروائیں۔
             </p>
           ) : (
@@ -174,7 +174,7 @@ export default function DonateDashboardPage() {
                           }`}
                     </span>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      className={`px-3 py-1 rounded-full text-sm font-bold ${
                         d.status === "accepted"
                           ? "bg-emerald-100 text-emerald-800"
                           : d.status === "rejected"
@@ -191,21 +191,21 @@ export default function DonateDashboardPage() {
                   </div>
 
                   {d.notes && (
-                    <p className="text-xs text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-100">
+                    <p className="text-sm text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-100">
                       {d.notes}
                     </p>
                   )}
 
                   {d.issues && d.issues.length > 0 && (
                     <div className="pt-2 border-t border-gray-100">
-                      <p className="text-xs font-bold text-[#2d5f3e] mb-1.5">
+                      <p className="text-sm font-bold text-[#2d5f3e] mb-1.5">
                         اس عطیے سے مستفید ہونے والے مستحق افراد:
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {d.issues.map((iss) => (
                           <span
                             key={iss.issue_id}
-                            className="text-xs bg-[#f1f9f4] border border-[#cfe8d6] text-[#2d5f3e] px-3 py-1 rounded-lg font-bold"
+                            className="text-sm bg-[#f1f9f4] border border-[#cfe8d6] text-[#2d5f3e] px-3 py-1 rounded-lg font-bold"
                           >
                             ✓ {iss.beneficiary.name} ({iss.quantity} عدد{" "}
                             {iss.resource.resource_name})

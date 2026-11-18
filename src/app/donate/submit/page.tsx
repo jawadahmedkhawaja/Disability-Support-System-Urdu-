@@ -165,7 +165,7 @@ function DonateSubmitContent() {
             ) : (
               <XCircle className="w-6 h-6 shrink-0 text-red-200" />
             )}
-            <p className="text-sm font-bold">{toast.text}</p>
+            <p className="text-base font-bold">{toast.text}</p>
           </div>
         </div>
       )}
@@ -174,7 +174,7 @@ function DonateSubmitContent() {
         <div className="flex items-center justify-between">
           <Link
             href="/donate"
-            className="inline-flex items-center gap-2 bg-white hover:bg-[#f1f9f4] text-[#1e462b] border-2 border-[#cfe8d6] px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition"
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#f1f9f4] text-[#1e462b] border-2 border-[#cfe8d6] px-5 py-2.5 rounded-2xl text-base font-bold shadow-sm transition"
           >
             <ArrowRight className="w-4 h-4" />
             <span>واپس عطیہ ڈیش بورڈ پر جائیں</span>
@@ -191,10 +191,10 @@ function DonateSubmitContent() {
               />
             </div>
             <div>
-              <span className="text-xs font-bold text-[#2d5f3e] bg-white px-3 py-0.5 rounded-full border border-[#cfe8d6]">
+              <span className="text-sm font-bold text-[#2d5f3e] bg-white px-3 py-0.5 rounded-full border border-[#cfe8d6]">
                 عطیہ کے لیے منتخب کردہ معاون آلہ
               </span>
-              <h2 className="text-3xl font-bold text-[#1e462b] nastaliq-heading mt-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading mt-1">
                 {selectedResource.resource_name}
               </h2>
             </div>
@@ -205,7 +205,7 @@ function DonateSubmitContent() {
         <section className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-6 sm:p-8 shadow-lg">
           <div className="flex items-center gap-2.5 mb-6 border-b border-gray-100 pb-4">
             <HeartHandshake className="w-6 h-6 text-[#2d5f3e]" />
-            <h3 className="text-2xl font-bold text-[#1e462b] nastaliq-heading">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading">
               عطیہ کی تفصیلات اور ترسیل کا طریقہ درج کریں
             </h3>
           </div>
@@ -267,7 +267,7 @@ function DonateSubmitContent() {
                     <p className="font-bold text-base text-gray-900">
                       میں خود دفتر پہنچاؤں گا
                     </p>
-                    <p className="text-xs text-gray-600 mt-1">
+                    <p className="text-sm text-gray-600 mt-1">
                       آپ خود محکمہ سماجی بہبود کے قریبی ضلعی دفتر میں سامان جمع کروائیں گے۔
                     </p>
                   </div>
@@ -289,7 +289,7 @@ function DonateSubmitContent() {
                     <p className="font-bold text-base text-gray-900">
                       محکمہ ہمارے پتے سے وصول کرے
                     </p>
-                    <p className="text-xs text-gray-600 mt-1">
+                    <p className="text-sm text-gray-600 mt-1">
                       محکمے کی ٹیم آپ کے فراہم کردہ پتے پر آ کر سامان وصول کرے گی۔
                     </p>
                   </div>

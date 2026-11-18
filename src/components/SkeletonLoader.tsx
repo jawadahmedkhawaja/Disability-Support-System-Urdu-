@@ -13,30 +13,23 @@ export function SkeletonBox({ className = "" }: { className?: string }) {
 export function HeaderSkeleton() {
   return (
     <div className="w-full">
-      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg overflow-hidden">
-        {/* Top User Bar Skeleton */}
-        <div className="bg-black/25 border-b border-white/15 px-4 sm:px-6 py-2">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-white/20 animate-pulse" />
-              <div className="space-y-1.5">
-                <div className="h-4 w-40 rounded-lg bg-white/20 animate-pulse" />
-                <div className="h-3 w-24 rounded-lg bg-white/15 animate-pulse" />
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-24 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-8 w-24 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-8 w-9 rounded-xl bg-white/20 animate-pulse" />
-              <div className="h-8 w-20 rounded-xl bg-white/20 animate-pulse" />
-            </div>
+      <header className="w-full bg-gradient-to-l from-[#1b3f27] via-[#234e31] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg">
+        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+          {/* Right: Logo + Title Skeleton */}
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/25 animate-pulse shrink-0" />
+            <div className="h-9 w-72 sm:w-96 rounded-xl bg-white/20 animate-pulse" />
           </div>
-        </div>
 
-        {/* Compact Official AJ&K Banner Skeleton */}
-        <div className="max-w-7xl mx-auto text-center py-2.5 px-4 flex flex-col items-center gap-1.5">
-          <div className="h-6 w-72 sm:w-96 rounded-xl bg-white/25 animate-pulse" />
-          <div className="h-5 w-60 sm:w-80 rounded-full bg-white/80 border border-[#d4c34a] animate-pulse" />
+          {/* Center: User Name Skeleton */}
+          <div className="h-9 w-48 rounded-full bg-white/15 animate-pulse" />
+
+          {/* Left: Buttons Skeleton */}
+          <div className="flex items-center gap-2">
+            <div className="h-10 w-24 rounded-xl bg-white/20 animate-pulse" />
+            <div className="h-10 w-24 rounded-xl bg-white/20 animate-pulse" />
+            <div className="h-10 w-24 rounded-xl bg-white/20 animate-pulse" />
+          </div>
         </div>
       </header>
     </div>
@@ -65,8 +58,8 @@ export function BeneficiaryDashboardSkeleton() {
             <SkeletonBox className="h-4 w-80" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {Array.from({ length: 8 }).map((_, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 9 }).map((_, idx) => (
               <div
                 key={idx}
                 className="bg-white rounded-2xl py-6 px-5 flex flex-col items-center text-center border-2 border-white shadow-sm space-y-3"

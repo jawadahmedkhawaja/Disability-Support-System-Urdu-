@@ -91,6 +91,15 @@ export async function POST(req: Request) {
       },
     });
 
+    await prisma.notification.create({
+      data: {
+        user_id: user.user_id,
+        title: `درخواست جمع ہو گئی: ${request.resource.resource_name}`,
+        message: `آپ کی ${qty} عدد ${request.resource.resource_name} کے حصول کی درخواست موصول ہو گئی ہے اور ایڈمنسٹریٹر کی منظوری کے لیے زیرِ غور ہے۔`,
+        is_read: false,
+      },
+    });
+
     return NextResponse.json({ request }, { status: 201 });
   } catch (err) {
     console.error("Create request error:", err);

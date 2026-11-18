@@ -165,8 +165,8 @@ export default function AdminDashboardPage() {
     showMessage(
       "success",
       status === "approved"
-        ? "دستاویزات کی تصاویر کی تصدیق منظور کر لی گئی ہے!"
-        : "تصدیق مسترد کر دی گئی اور مستحق فرد کو مطلع کر دیا گیا۔"
+        ? "دستاویزات کی تصدیق منظور کر لی گئی اور مستحق فرد کو اطلاع بھیج دی گئی ہے!"
+        : "تصدیق مسترد کر دی گئی اور مستحق فرد کو اطلاع بھیج دی گئی ہے۔"
     );
     loadData();
   };
@@ -191,7 +191,12 @@ export default function AdminDashboardPage() {
       showMessage("error", data.error);
       return;
     }
-    showMessage("success", "درخواست کی حیثیت اپ ڈیٹ کر دی گئی ہے۔");
+    showMessage(
+      "success",
+      status === "approved"
+        ? "درخواست منظور کر لی گئی اور مستحق فرد کو اطلاع بھیج دی گئی ہے!"
+        : "درخواست مسترد کر دی گئی اور مستحق فرد کو اطلاع بھیج دی گئی ہے۔"
+    );
     loadData();
   };
 
@@ -211,7 +216,10 @@ export default function AdminDashboardPage() {
       showMessage("error", data.error);
       return;
     }
-    showMessage("success", "معاون آلہ جاری کر دیا گیا اور مستحق فرد کو اطلاع بھیج دی گئی!");
+    showMessage(
+      "success",
+      "معاون آلہ جاری کر دیا گیا اور مستحق فرد کو اطلاع بھیج دی گئی ہے!"
+    );
     loadData();
   };
 
@@ -322,7 +330,7 @@ export default function AdminDashboardPage() {
             ) : (
               <XCircle className="w-6 h-6 shrink-0 text-red-200" />
             )}
-            <p className="text-sm font-bold">{toast.text}</p>
+            <p className="text-base font-bold">{toast.text}</p>
           </div>
         </div>
       )}
@@ -339,16 +347,16 @@ export default function AdminDashboardPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
               <div>
-                <h3 className="text-2xl font-bold text-[#1e462b] nastaliq-heading">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading">
                   دستاویزات کی تصاویر کا معائنہ — {inspectModal.verification.beneficiary?.name}
                 </h3>
-                <p className="text-sm text-gray-600 mt-0.5">
+                <p className="text-base text-gray-600 mt-0.5">
                   {inspectModal.verification.disability_details}
                 </p>
               </div>
               <button
                 onClick={() => setInspectModal(null)}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-1.5 rounded-full text-sm font-bold"
+                className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-1.5 rounded-full text-base font-bold"
               >
                 بند کریں ✕
               </button>
@@ -393,7 +401,7 @@ export default function AdminDashboardPage() {
 
             {/* Admin Manual Verification Decision Buttons Inside Lightbox */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t">
-              <span className="text-sm font-bold text-gray-700">
+              <span className="text-base font-bold text-gray-700">
                 دستاویز کی تصویر دیکھنے کے بعد اپنا فیصلہ منتخب کریں:
               </span>
               <div className="flex gap-3">
@@ -401,7 +409,7 @@ export default function AdminDashboardPage() {
                   onClick={() =>
                     handleVerify(inspectModal.verification.verification_id, "approved")
                   }
-                  className="bg-[#2d5f3e] hover:bg-[#1e462b] text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md transition"
+                  className="bg-[#2d5f3e] hover:bg-[#1e462b] text-white px-6 py-2.5 rounded-xl font-bold text-base shadow-md transition"
                 >
                   ✓ تصاویر درست ہیں — تصدیق منظور کریں
                 </button>
@@ -409,7 +417,7 @@ export default function AdminDashboardPage() {
                   onClick={() =>
                     handleVerify(inspectModal.verification.verification_id, "rejected")
                   }
-                  className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md transition"
+                  className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-xl font-bold text-base shadow-md transition"
                 >
                   ✕ مسترد کریں
                 </button>
@@ -423,24 +431,24 @@ export default function AdminDashboardPage() {
         {/* Top Summary Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-5 text-center shadow-sm">
-            <p className="text-sm font-bold text-gray-600">زیرِ التواء تصدیقات (تصاویر)</p>
-            <p className="text-3xl font-bold text-[#2d5f3e] mt-1">
+            <p className="text-base font-bold text-gray-600">زیرِ التواء تصدیقات (تصاویر)</p>
+            <p className="text-2xl font-bold text-[#2d5f3e] mt-1">
               {verifications.filter((v) => v.status === "pending").length}
             </p>
           </div>
           <div className="bg-[#fcfbe9] border-2 border-[#d4c34a] rounded-3xl p-5 text-center shadow-sm">
-            <p className="text-sm font-bold text-gray-700">زیرِ التواء درخواستیں</p>
-            <p className="text-3xl font-bold text-amber-800 mt-1">
+            <p className="text-base font-bold text-gray-700">زیرِ التواء درخواستیں</p>
+            <p className="text-2xl font-bold text-amber-800 mt-1">
               {requests.filter((r) => r.status === "pending" || r.status === "approved").length}
             </p>
           </div>
           <div className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-5 text-center shadow-sm">
-            <p className="text-sm font-bold text-gray-600">کل عطیات</p>
-            <p className="text-3xl font-bold text-[#2d5f3e] mt-1">{donations.length}</p>
+            <p className="text-base font-bold text-gray-600">کل عطیات</p>
+            <p className="text-2xl font-bold text-[#2d5f3e] mt-1">{donations.length}</p>
           </div>
           <div className="bg-[#fcfbe9] border-2 border-[#d4c34a] rounded-3xl p-5 text-center shadow-sm">
-            <p className="text-sm font-bold text-gray-700">جاری شدہ آلات</p>
-            <p className="text-3xl font-bold text-amber-800 mt-1">{issues.length}</p>
+            <p className="text-base font-bold text-gray-700">جاری شدہ آلات</p>
+            <p className="text-2xl font-bold text-amber-800 mt-1">{issues.length}</p>
           </div>
         </div>
 
@@ -463,7 +471,7 @@ export default function AdminDashboardPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition ${
+                  className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-base transition ${
                     activeTab === tab.id
                       ? "bg-[#2d5f3e] text-white shadow-md"
                       : "bg-white text-gray-700 border border-[#cfe8d6] hover:border-[#2d5f3e]"
@@ -483,7 +491,7 @@ export default function AdminDashboardPage() {
                 <h3 className="text-xl font-bold text-[#1e462b] nastaliq-heading">
                   مستحق افراد کی جمع کردہ دستاویزات کی تصاویر کا معائنہ اور تصدیق
                 </h3>
-                <span className="text-xs text-gray-600">
+                <span className="text-sm text-gray-600">
                   کسی بھی تصویر پر کلک کر کے بڑا کر کے معائنہ کریں
                 </span>
               </div>
@@ -499,16 +507,13 @@ export default function AdminDashboardPage() {
                       <div>
                         <p className="font-bold text-xl text-gray-900">
                           {v.beneficiary?.name}{" "}
-                          <span className="text-sm font-normal text-gray-500">
-                            ({v.beneficiary?.phone_number})
-                          </span>
                         </p>
-                        <p className="text-sm text-[#1e462b] font-medium mt-1">
+                        <p className="text-base text-[#1e462b] font-medium mt-1">
                           {v.disability_details}
                         </p>
                       </div>
                       <span
-                        className={`px-4 py-1.5 rounded-full text-xs font-bold ${
+                        className={`px-4 py-1.5 rounded-full text-sm font-bold ${
                           v.status === "approved"
                             ? "bg-emerald-100 text-emerald-800"
                             : v.status === "rejected"
@@ -526,7 +531,7 @@ export default function AdminDashboardPage() {
 
                     {/* Visual Document Pictures Grid */}
                     <div>
-                      <p className="text-xs font-bold text-gray-600 mb-2">
+                      <p className="text-sm font-bold text-gray-600 mb-2">
                         منسلک دستاویزات کی تصاویر ({docImages.length}):
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -549,7 +554,7 @@ export default function AdminDashboardPage() {
                               className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                             />
                             <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                              <span className="inline-flex items-center gap-1.5 bg-white text-[#1e462b] px-4 py-2 rounded-full text-xs font-bold shadow">
+                              <span className="inline-flex items-center gap-1.5 bg-white text-[#1e462b] px-4 py-2 rounded-full text-sm font-bold shadow">
                                 <ZoomIn className="w-4 h-4" />
                                 <span>بڑا کر کے معائنہ کریں</span>
                               </span>
@@ -572,7 +577,7 @@ export default function AdminDashboardPage() {
                             activeIndex: 0,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2d5f3e] bg-[#f1f9f4] hover:bg-[#e1f3e7] px-4 py-2 rounded-xl border border-[#cfe8d6]"
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2d5f3e] bg-[#f1f9f4] hover:bg-[#e1f3e7] px-4 py-2 rounded-xl border border-[#cfe8d6]"
                       >
                         <Eye className="w-4 h-4" />
                         <span>مکمل اسکرین پر دستاویزات کا معائنہ کریں</span>
@@ -581,13 +586,13 @@ export default function AdminDashboardPage() {
                       <div className="flex gap-3">
                         <button
                           onClick={() => handleVerify(v.verification_id, "approved")}
-                          className="bg-[#2d5f3e] hover:bg-[#1e462b] text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition"
+                          className="bg-[#2d5f3e] hover:bg-[#1e462b] text-white px-5 py-2 rounded-xl text-sm font-bold shadow-sm transition"
                         >
                           ✓ تصدیق منظور کریں
                         </button>
                         <button
                           onClick={() => handleVerify(v.verification_id, "rejected")}
-                          className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition"
+                          className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl text-sm font-bold shadow-sm transition"
                         >
                           ✕ مسترد کریں
                         </button>
@@ -610,18 +615,18 @@ export default function AdminDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="font-bold text-lg text-gray-900">
-                        {req.beneficiary?.name} ({req.beneficiary?.phone_number})
+                        {req.beneficiary?.name}
                       </span>
                       <span className="mx-3 text-gray-300">|</span>
                       <span className="font-bold text-lg text-[#2d5f3e]">
                         {req.quantity} عدد {req.resource?.resource_name}
                       </span>
-                      <span className="mr-3 text-xs text-gray-500">
+                      <span className="mr-3 text-sm text-gray-500">
                         (گودام میں دستیاب: {req.resource?.quantity_available})
                       </span>
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      className={`px-3 py-1 rounded-full text-sm font-bold ${
                         req.status === "fulfilled"
                           ? "bg-[#2d5f3e] text-white"
                           : req.status === "approved"
@@ -641,19 +646,19 @@ export default function AdminDashboardPage() {
                     </span>
                   </div>
 
-                  {req.notes && <p className="text-sm text-gray-600">{req.notes}</p>}
+                  {req.notes && <p className="text-base text-gray-600">{req.notes}</p>}
 
                   {req.status === "pending" && (
                     <div className="flex gap-3 pt-2">
                       <button
                         onClick={() => handleRequestReview(req.request_id, "approved")}
-                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-xs font-bold"
+                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-sm font-bold"
                       >
                         درخواست منظور کریں
                       </button>
                       <button
                         onClick={() => handleRequestReview(req.request_id, "rejected")}
-                        className="bg-red-600 text-white px-5 py-2 rounded-xl text-xs font-bold"
+                        className="bg-red-600 text-white px-5 py-2 rounded-xl text-sm font-bold"
                       >
                         مسترد کریں
                       </button>
@@ -670,7 +675,7 @@ export default function AdminDashboardPage() {
                             [req.request_id]: e.target.value,
                           })
                         }
-                        className="rounded-xl border border-[#cfe8d6] px-3.5 py-2 text-xs bg-[#f1f9f4]"
+                        className="rounded-xl border border-[#cfe8d6] px-3.5 py-2 text-base bg-[#f1f9f4]"
                       >
                         <option value="">
                           عطیہ دہندہ کے عطیے کے ساتھ منسلک کریں (اختیاری)
@@ -687,9 +692,9 @@ export default function AdminDashboardPage() {
 
                       <button
                         onClick={() => handleIssue(req)}
-                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-[#1e462b]"
+                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-[#1e462b]"
                       >
-                        معاون آلہ جاری کریں اور SMS الرٹ بھیجیں
+                        معاون آلہ جاری کریں اور اطلاع بھیجیں
                       </button>
                     </div>
                   )}
@@ -708,18 +713,18 @@ export default function AdminDashboardPage() {
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-bold text-gray-900">
-                        عطیہ دہندہ: {d.donor?.name} ({d.donor?.phone_number})
+                      <p className="font-bold text-gray-900 text-lg">
+                        عطیہ دہندہ: {d.donor?.name}
                       </p>
                       <p className="text-base font-bold text-[#2d5f3e]">
                         {d.donation_type === "money"
                           ? `نقد عطیہ: ${d.amount?.toLocaleString()} روپے`
                           : `سامان: ${d.quantity} عدد ${d.resource?.resource_name}`}
                       </p>
-                      {d.notes && <p className="text-xs text-gray-600">{d.notes}</p>}
+                      {d.notes && <p className="text-sm text-gray-600">{d.notes}</p>}
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      className={`px-3 py-1 rounded-full text-sm font-bold ${
                         d.status === "accepted"
                           ? "bg-emerald-100 text-emerald-800"
                           : d.status === "rejected"
@@ -739,13 +744,13 @@ export default function AdminDashboardPage() {
                     <div className="flex gap-3">
                       <button
                         onClick={() => handleDonationReview(d.donation_id, "accepted")}
-                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-xs font-bold"
+                        className="bg-[#2d5f3e] text-white px-5 py-2 rounded-xl text-sm font-bold"
                       >
                         عطیہ قبول کریں اور سٹاک میں شامل کریں
                       </button>
                       <button
                         onClick={() => handleDonationReview(d.donation_id, "rejected")}
-                        className="bg-red-600 text-white px-5 py-2 rounded-xl text-xs font-bold"
+                        className="bg-red-600 text-white px-5 py-2 rounded-xl text-sm font-bold"
                       >
                         مسترد کریں
                       </button>
@@ -754,7 +759,7 @@ export default function AdminDashboardPage() {
 
                   {d.donation_type === "money" && (
                     <div className="pt-3 border-t flex flex-wrap items-center gap-3">
-                      <span className="text-xs font-bold text-gray-700">
+                      <span className="text-sm font-bold text-gray-700">
                         اس نقد عطیے سے آلات خرید کر سٹاک بڑھائیں:
                       </span>
                       <select
@@ -765,7 +770,7 @@ export default function AdminDashboardPage() {
                             [d.donation_id]: Number(e.target.value),
                           })
                         }
-                        className="rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-xs bg-[#f1f9f4]"
+                        className="rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-base bg-[#f1f9f4]"
                       >
                         {resources.map((r) => (
                           <option key={r.resource_id} value={r.resource_id}>
@@ -783,11 +788,11 @@ export default function AdminDashboardPage() {
                             [d.donation_id]: Number(e.target.value),
                           })
                         }
-                        className="w-20 rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-xs"
+                        className="w-24 rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-base"
                       />
                       <button
                         onClick={() => handleProcureFromMoney(d.donation_id)}
-                        className="bg-[#2d5f3e] text-white px-4 py-1.5 rounded-xl text-xs font-bold"
+                        className="bg-[#2d5f3e] text-white px-4 py-1.5 rounded-xl text-sm font-bold"
                       >
                         سٹاک میں شامل کریں
                       </button>
@@ -810,16 +815,16 @@ export default function AdminDashboardPage() {
                   >
                     <div className="flex flex-wrap justify-between gap-2">
                       <div>
-                        <p className="font-bold text-gray-900">
-                          مستحق فرد: {iss.beneficiary?.name} ({iss.beneficiary?.phone_number})
+                        <p className="font-bold text-gray-900 text-lg">
+                          مستحق فرد: {iss.beneficiary?.name}
                         </p>
-                        <p className="text-sm font-bold text-[#2d5f3e]">
+                        <p className="text-base font-bold text-[#2d5f3e]">
                           آلہ: {iss.resource?.resource_name} | جاری شدہ: {iss.quantity} | واپس شدہ:{" "}
                           {iss.returned_quantity}
                         </p>
                       </div>
                       {iss.return_condition && (
-                        <span className="text-xs bg-[#fcfbe9] border border-[#d4c34a] px-3 py-1 rounded-full font-bold">
+                        <span className="text-sm bg-[#fcfbe9] border border-[#d4c34a] px-3 py-1 rounded-full font-bold">
                           واپسی کی حالت: {iss.return_condition}
                         </span>
                       )}
@@ -835,7 +840,7 @@ export default function AdminDashboardPage() {
                               [iss.issue_id]: e.target.value,
                             })
                           }
-                          className="rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-xs bg-[#f1f9f4]"
+                          className="rounded-xl border border-[#cfe8d6] px-3 py-1.5 text-base bg-[#f1f9f4]"
                         >
                           <option value="reusable">
                             قابلِ استعمال (Reusable — سٹاک میں واپس شامل ہو گا)
@@ -845,7 +850,7 @@ export default function AdminDashboardPage() {
                         </select>
                         <button
                           onClick={() => handleRecordReturn(iss)}
-                          className="bg-[#2d5f3e] text-white px-4 py-1.5 rounded-xl text-xs font-bold"
+                          className="bg-[#2d5f3e] text-white px-4 py-1.5 rounded-xl text-sm font-bold"
                         >
                           واپسی درج کریں
                         </button>
@@ -859,7 +864,7 @@ export default function AdminDashboardPage() {
 
           {/* TAB 5: STOCK GRID */}
           {activeTab === "stock" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {resources.map((res) => (
                 <div
                   key={res.resource_id}
@@ -874,19 +879,19 @@ export default function AdminDashboardPage() {
                   <span className="text-xl font-bold text-gray-800 nastaliq-heading">
                     {res.resource_name}
                   </span>
-                  <span className="mt-2 text-sm font-bold text-[#2d5f3e]">
+                  <span className="mt-2 text-base font-bold text-[#2d5f3e]">
                     دستیاب سٹاک: {res.quantity_available} عدد
                   </span>
                   <div className="flex items-center gap-2 mt-4">
                     <button
                       onClick={() => handleUpdateStock(res, 1)}
-                      className="px-3.5 py-1 rounded-xl bg-[#2d5f3e] text-white font-bold text-sm"
+                      className="px-4 py-1.5 rounded-xl bg-[#2d5f3e] text-white font-bold text-base"
                     >
                       + اضافہ
                     </button>
                     <button
                       onClick={() => handleUpdateStock(res, -1)}
-                      className="px-3.5 py-1 rounded-xl bg-gray-200 text-gray-800 font-bold text-sm"
+                      className="px-4 py-1.5 rounded-xl bg-gray-200 text-gray-800 font-bold text-base"
                     >
                       - کمی
                     </button>

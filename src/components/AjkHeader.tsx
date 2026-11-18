@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -36,7 +36,6 @@ export function AjkHeader({
   user,
   notifications = [],
   onRefresh,
-  subtitlePill = "معذور افراد کے لیے معاون آلات کی فراہمی",
 }: {
   user: HeaderUser | null;
   notifications?: NotificationItem[];
@@ -47,7 +46,28 @@ export function AjkHeader({
   const [showNotifs, setShowNotifs] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  const unreadCount = notifications.filter((n) => !n.is_read).length;
+  const unreadNotifications = notifications.filter((n) => !n.is_read);
+  const unreadCount = unreadNotifications.length;
+
+  // Automatically refresh notifications when tab gains focus or every 8 seconds
+  useEffect(() => {
+    if (!user || !onRefresh) return;
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        onRefresh();
+      }
+    };
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        onRefresh();
+      }
+    }, 8000);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [user, onRefresh]);
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -73,107 +93,125 @@ export function AjkHeader({
     if (onRefresh) onRefresh();
   };
 
+  const handleMarkOneRead = async (notificationId: number) => {
+    await fetch("/api/notifications", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ notification_id: notificationId }),
+    });
+    if (onRefresh) onRefresh();
+  };
+
+  const roleBadgeLabel =
+    user?.role === "admin"
+      ? "ایڈمنسٹریٹر"
+      : user?.role === "donor"
+      ? "عطیہ دہندہ"
+      : user?.is_verified
+      ? "تصدیق شدہ مستحق"
+      : "زیرِ تصدیق مستحق";
+
   return (
     <div className="w-full">
-      {/* Main Full-Width Official AJ&K Green Header Banner */}
-      <header className="relative bg-gradient-to-b from-[#1b3f27] via-[#265335] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top,_#ffffff_0%,_transparent_70%)]" />
+      {/* Clean 3-Part RTL Navbar:
+          1. Right (start): AJ&K Logo + Largest Department Title
+          2. Center: Dashboard Owner's Name & Role Badge
+          3. Left (end): Action Buttons */}
+      <header className="w-full bg-gradient-to-l from-[#1b3f27] via-[#234e31] to-[#2d5f3e] text-white border-b-4 border-[#d4c34a] shadow-lg">
+        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+          {/* 1. RIGHT SIDE (Start in RTL): Logo + Largest Department Title */}
+          <div className="flex items-center justify-center lg:justify-start gap-3 min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ajk-logo.png"
+              alt="حکومت آزاد جموں و کشمیر لوگو"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 object-contain border-2 border-[#d4c34a] shadow-md shrink-0"
+            />
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold nastaliq-heading text-white leading-snug text-center lg:text-right">
+              حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
+            </h1>
+          </div>
 
-        {/* Top User Bar (when logged in) */}
-        {user && (
-          <div className="relative z-10 bg-black/25 backdrop-blur-md border-b border-white/15 px-4 sm:px-6 py-2">
-            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-              {/* Right side: User info */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-white/15 border border-[#d4c34a] flex items-center justify-center font-bold text-base text-[#fcfbe9]">
-                  {user.name.charAt(0)}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm sm:text-base text-white">
-                      {user.name}
-                    </span>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fcfbe9] text-[#1e462b] font-bold shadow-sm">
-                      {user.role === "admin"
-                        ? "ایڈمنسٹریٹر"
-                        : user.role === "donor"
-                        ? "عطیہ دہندہ"
-                        : user.is_verified
-                        ? "تصدیق شدہ مستحق"
-                        : "زیرِ تصدیق مستحق"}
-                    </span>
-                  </div>
-                  {user.username && (
-                    <p className="text-[11px] text-emerald-200 leading-tight">
-                      یوزر نیم: <span className="font-mono">{user.username}</span>
-                    </p>
-                  )}
-                </div>
+          {/* 2. CENTER: Person's Name Whose Dashboard It Is */}
+          <div className="flex items-center justify-center shrink-0">
+            {user && (
+              <div className="inline-flex items-center gap-2 bg-black/25 border border-white/20 px-4 py-1.5 rounded-full whitespace-nowrap shadow-xs">
+                <span className="font-bold text-base text-white">
+                  {user.name}
+                </span>
+                <span className="text-sm px-3 py-0.5 rounded-full bg-[#d4c34a] text-[#163520] font-bold">
+                  {roleBadgeLabel}
+                </span>
               </div>
+            )}
+          </div>
 
-              {/* Left side: Role-specific Navigation Links, Notifications, Logout */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                {user.role === "admin" && pathname !== "/admin" && (
-                  <Link
-                    href="/admin"
-                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
-                  >
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>ایڈمن ڈیش بورڈ</span>
-                  </Link>
-                )}
+          {/* 3. LEFT SIDE (End in RTL): Action Buttons */}
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-2 shrink-0 whitespace-nowrap">
+            {user?.role === "admin" && pathname !== "/admin" && (
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white h-10 px-3.5 rounded-xl text-sm font-bold transition border border-white/25"
+              >
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>ایڈمن ڈیش بورڈ</span>
+              </Link>
+            )}
 
-                {user.role === "beneficiary" && pathname !== "/beneficiary" && (
-                  <Link
-                    href="/beneficiary"
-                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>دستیاب سامان اور ڈیش بورڈ</span>
-                  </Link>
-                )}
+            {user?.role === "beneficiary" && pathname !== "/beneficiary" && (
+              <Link
+                href="/beneficiary"
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white h-10 px-3.5 rounded-xl text-sm font-bold transition border border-white/25"
+              >
+                <LayoutDashboard className="w-4 h-4 shrink-0" />
+                <span>ڈیش بورڈ</span>
+              </Link>
+            )}
 
-                {user.role === "beneficiary" && pathname !== "/beneficiary/request" && (
-                  <Link
-                    href="/beneficiary/request"
-                    className="inline-flex items-center gap-1.5 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition border border-[#d4c34a]"
-                  >
-                    <Send className="w-4 h-4 text-[#2d5f3e]" />
-                    <span>درخواست فارم</span>
-                  </Link>
-                )}
+            {user?.role === "beneficiary" && pathname !== "/beneficiary/request" && (
+              <Link
+                href="/beneficiary/request"
+                className="inline-flex items-center gap-1.5 bg-[#d4c34a] hover:bg-[#e0d058] text-[#163520] h-10 px-3.5 rounded-xl text-sm font-bold shadow-xs transition"
+              >
+                <Send className="w-4 h-4 shrink-0" />
+                <span>درخواست فارم</span>
+              </Link>
+            )}
 
-                {user.role === "donor" && pathname !== "/donate" && (
-                  <Link
-                    href="/donate"
-                    className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25"
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>عطیہ ڈیش بورڈ</span>
-                  </Link>
-                )}
+            {user?.role === "donor" && pathname !== "/donate" && (
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white h-10 px-3.5 rounded-xl text-sm font-bold transition border border-white/25"
+              >
+                <LayoutDashboard className="w-4 h-4 shrink-0" />
+                <span>عطیہ ڈیش بورڈ</span>
+              </Link>
+            )}
 
-                {user.role === "donor" && pathname !== "/donate/submit" && (
-                  <Link
-                    href="/donate/submit"
-                    className="inline-flex items-center gap-1.5 bg-[#fcfbe9] text-[#1e462b] hover:bg-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition border border-[#d4c34a]"
-                  >
-                    <Send className="w-4 h-4 text-[#2d5f3e]" />
-                    <span>عطیہ فارم</span>
-                  </Link>
-                )}
+            {user?.role === "donor" && pathname !== "/donate/submit" && (
+              <Link
+                href="/donate/submit"
+                className="inline-flex items-center gap-1.5 bg-[#d4c34a] hover:bg-[#e0d058] text-[#163520] h-10 px-3.5 rounded-xl text-sm font-bold shadow-xs transition"
+              >
+                <Send className="w-4 h-4 shrink-0" />
+                <span>عطیہ فارم</span>
+              </Link>
+            )}
 
-                <ThemeToggle variant="header" />
+            <ThemeToggle variant="header" />
 
+            {user && (
+              <>
                 <button
                   type="button"
                   onClick={() => setShowNotifs(true)}
-                  className="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition"
-                  title="اطلاعات اور ایس ایم ایس الرٹس"
+                  className="relative inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-sm font-bold transition cursor-pointer"
+                  title="اطلاعات دیکھیں"
                 >
-                  <Bell className="w-4 h-4" />
+                  <Bell className="w-4 h-4 shrink-0" />
+                  <span>اطلاعات</span>
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[11px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow">
+                    <span className="bg-red-500 text-white text-xs px-2 rounded-full font-bold shadow animate-pulse">
                       {unreadCount}
                     </span>
                   )}
@@ -183,34 +221,73 @@ export function AjkHeader({
                   type="button"
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 disabled:opacity-60 text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-red-600/90 hover:bg-red-600 disabled:opacity-60 text-white h-10 px-3.5 rounded-xl text-sm font-bold shadow-xs transition cursor-pointer"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-4 h-4 shrink-0" />
                   <span>{loggingOut ? "لاگ آؤٹ..." : "لاگ آؤٹ"}</span>
                 </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Compact Official AJ&K Banner Content (Logo kept only in browser tab bar) */}
-        <div className="relative z-10 max-w-7xl mx-auto text-center py-2.5 px-4 flex flex-col items-center gap-1">
-          <h1 className="text-lg sm:text-2xl font-bold nastaliq-heading text-white leading-snug">
-            حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
-          </h1>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-block bg-white text-[#1e462b] rounded-full px-4 py-0.5 shadow-sm border border-[#d4c34a] text-xs sm:text-sm font-bold nastaliq-heading">
-              {subtitlePill}
-            </span>
-            <span className="text-xs text-emerald-100 font-medium">
-              (آزاد جموں و کشمیر کے تمام اضلاع کے معذور افراد کے لیے)
-            </span>
+              </>
+            )}
           </div>
         </div>
       </header>
 
-      {/* SIDE POPUP / DRAWER FOR NOTIFICATIONS */}
+      {/* PROMINENT IN-PAGE NOTIFICATION BANNER FOR UNREAD ALERTS */}
+      {user && unreadNotifications.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-4">
+          <div className="bg-white/95 border-2 border-[#338a4e] rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cfe8d6] pb-2.5">
+              <div className="flex items-center gap-2">
+                <Bell className="w-5 h-5 text-[#2d5f3e]" />
+                <h3 className="text-xl font-bold text-[#1e462b] nastaliq-heading">
+                  نئی اطلاعات ({unreadCount})
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={handleMarkAllRead}
+                className="inline-flex items-center gap-1 bg-[#2d5f3e] hover:bg-[#1e462b] text-white px-4 py-1.5 rounded-full text-sm font-bold transition cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>سب کو پڑھا ہوا نشان زد کریں</span>
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              {unreadNotifications.map((n) => (
+                <div
+                  key={n.notification_id}
+                  className="bg-[#f1f9f4] rounded-2xl p-4 border border-[#cfe8d6] flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div className="space-y-1 flex-1 min-w-[220px]">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#338a4e] shrink-0" />
+                      <h4 className="font-bold text-[#1e462b] text-lg">
+                        {n.title}
+                      </h4>
+                      <span className="text-sm text-gray-500">
+                        ({new Date(n.created_at).toLocaleDateString("ur-PK")})
+                      </span>
+                    </div>
+                    <p className="text-gray-800 text-base pr-4 leading-relaxed">
+                      {n.message}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleMarkOneRead(n.notification_id)}
+                    className="shrink-0 bg-white hover:bg-[#e1f2e7] text-[#1e462b] border border-[#338a4e] px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer"
+                  >
+                    پڑھ لیا گیا ✓
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SIDE POPUP / DRAWER FOR ALL NOTIFICATIONS */}
       {showNotifs && user && (
         <div
           onClick={() => setShowNotifs(false)}
@@ -226,9 +303,9 @@ export function AjkHeader({
                 <Bell className="w-6 h-6 text-[#fcfbe9]" />
                 <div>
                   <h3 className="text-xl font-bold nastaliq-heading">
-                    اطلاعات اور الرٹس
+                    اطلاعات اور اپ ڈیٹس
                   </h3>
-                  <p className="text-xs text-emerald-100">
+                  <p className="text-sm text-emerald-100">
                     کل اطلاعات: {notifications.length} | نئی: {unreadCount}
                   </p>
                 </div>
@@ -246,14 +323,14 @@ export function AjkHeader({
             {/* Action Subbar */}
             {unreadCount > 0 && (
               <div className="bg-[#f1f9f4] px-5 py-2.5 border-b border-[#cfe8d6] flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1e462b]">
+                <span className="text-sm font-bold text-[#1e462b]">
                   آپ کے پاس {unreadCount} نئی اطلاعات ہیں
                 </span>
                 <button
                   onClick={handleMarkAllRead}
-                  className="inline-flex items-center gap-1 text-xs bg-[#2d5f3e] text-white px-3.5 py-1 rounded-full hover:bg-[#1e462b] font-bold transition"
+                  className="inline-flex items-center gap-1 text-sm bg-[#2d5f3e] text-white px-3.5 py-1 rounded-full hover:bg-[#1e462b] font-bold transition"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <CheckCircle2 className="w-4 h-4" />
                   <span>سب کو پڑھا ہوا نشان زد کریں</span>
                 </button>
               </div>
@@ -264,7 +341,7 @@ export function AjkHeader({
               {notifications.length === 0 ? (
                 <div className="text-center py-16 text-gray-500">
                   <Bell className="w-12 h-12 mx-auto text-gray-300 mb-2" />
-                  <p className="font-bold">کوئی اطلاع موجود نہیں ہے۔</p>
+                  <p className="font-bold text-base">کوئی اطلاع موجود نہیں ہے۔</p>
                 </div>
               ) : (
                 notifications.map((n) => (
@@ -277,16 +354,27 @@ export function AjkHeader({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-bold text-[#1e462b] text-base">
+                      <h4 className="font-bold text-[#1e462b] text-lg">
                         {n.title}
                       </h4>
-                      <span className="text-[11px] text-gray-500 shrink-0">
+                      <span className="text-sm text-gray-500 shrink-0">
                         {new Date(n.created_at).toLocaleDateString("ur-PK")}
                       </span>
                     </div>
-                    <p className="text-gray-700 text-sm mt-1.5 leading-relaxed">
+                    <p className="text-gray-700 text-base mt-1.5 leading-relaxed">
                       {n.message}
                     </p>
+                    {!n.is_read && (
+                      <div className="mt-2.5 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => handleMarkOneRead(n.notification_id)}
+                          className="text-sm font-bold text-[#2d5f3e] hover:underline"
+                        >
+                          پڑھ لیا گیا ✓
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))
               )}
@@ -296,7 +384,7 @@ export function AjkHeader({
             <div className="p-4 border-t bg-gray-50 text-center">
               <button
                 onClick={() => setShowNotifs(false)}
-                className="w-full py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-sm transition"
+                className="w-full py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-base transition"
               >
                 بند کریں
               </button>

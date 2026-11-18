@@ -292,6 +292,11 @@ async function initializeAndSeedIfEmpty(client: PrismaClient) {
       resource_type: "sewing_machine",
       quantity_available: 10,
     },
+    {
+      resource_name: "مصنوعی اعضاء",
+      resource_type: "artificial_limb",
+      quantity_available: 14,
+    },
   ];
 
   for (const item of resourceItems) {

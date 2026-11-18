@@ -1,6 +1,7 @@
 node_modules
 .next
 out
+.env
 *.tsbuildinfo
 *.db-journal
 *.db-shm

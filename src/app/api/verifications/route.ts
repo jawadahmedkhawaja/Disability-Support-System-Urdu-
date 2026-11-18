@@ -109,6 +109,16 @@ export async function POST(req: Request) {
       },
     });
 
+    await prisma.notification.create({
+      data: {
+        user_id: user.user_id,
+        title: "دستاویزات تصدیق کے لیے موصول ہو گئیں",
+        message:
+          "آپ کے معذوری سرٹیفکیٹ اور شناختی کارڈ کی تصاویر ایڈمنسٹریٹر کو معائنے کے لیے بھجوا دی گئی ہیں۔ تصدیق مکمل ہوتے ہی آپ کو یہاں اطلاع مل جائے گی۔",
+        is_read: false,
+      },
+    });
+
     return NextResponse.json({ verification }, { status: 201 });
   } catch (err) {
     console.error("Verification submit error:", err);

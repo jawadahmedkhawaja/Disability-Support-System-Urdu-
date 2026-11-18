@@ -66,6 +66,19 @@ export async function PATCH(
       );
     }
 
+    const beneficiaryName = existing.beneficiary.name;
+    const resourceName = existing.resource.resource_name;
+
+    const notifTitle =
+      status === "approved"
+        ? `درخواست منظور کر لی گئی: ${resourceName}`
+        : `درخواست مسترد کر دی گئی: ${resourceName}`;
+
+    const notifMessage =
+      status === "approved"
+        ? `محترم ${beneficiaryName}، آپ کی ${existing.quantity} عدد ${resourceName} کے حصول کی درخواست ایڈمنسٹریٹر کی جانب سے منظور کر لی گئی ہے۔ جلد ہی آپ کو آلہ جاری کر دیا جائے گا۔`
+        : `محترم ${beneficiaryName}، آپ کی ${resourceName} کے حصول کی درخواست مسترد کر دی گئی ہے۔ وجہ: ${notes}`;
+
     const updated = await prisma.$transaction(async (tx) => {
       const reqUpdate = await tx.resourceRequest.update({
         where: { request_id: requestId },
@@ -80,14 +93,9 @@ export async function PATCH(
       await tx.notification.create({
         data: {
           user_id: existing.beneficiary_id,
-          title:
-            status === "approved"
-              ? `درخواست منظور: ${existing.resource.resource_name}`
-              : `درخواست مسترد: ${existing.resource.resource_name}`,
-          message:
-            status === "approved"
-              ? `آپ کی ${existing.quantity} عدد ${existing.resource.resource_name} کی درخواست منظور کر لی گئی ہے۔ جلد ہی آلہ جاری کر دیا جائے گا۔`
-              : `آپ کی ${existing.resource.resource_name} کی درخواست مسترد کر دی گئی ہے۔ وجہ: ${notes}`,
+          title: notifTitle,
+          message: notifMessage,
+          is_read: false,
         },
       });
 

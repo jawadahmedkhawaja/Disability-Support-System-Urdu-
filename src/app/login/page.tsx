@@ -120,13 +120,13 @@ export default function LoginPage() {
           <ThemeToggle variant="surface" />
         </div>
         <div className="text-center mb-5">
-          <h1 className="text-3xl font-bold text-[#1e462b] nastaliq-heading">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
             اکاؤنٹ میں لاگ ان کریں
           </h1>
         </div>
 
         {error && (
-          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-sm font-bold flex items-center gap-2">
+          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-base font-bold flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{error}</span>
           </div>
@@ -176,8 +176,8 @@ export default function LoginPage() {
                 )}
             </div>
             {touched.username && fieldErrors.username && (
-              <p className="mt-1.5 text-xs font-bold text-red-600 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <p className="mt-1.5 text-sm font-bold text-red-600 flex items-center gap-1">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{fieldErrors.username}</span>
               </p>
             )}
@@ -233,8 +233,8 @@ export default function LoginPage() {
               </button>
             </div>
             {touched.password && fieldErrors.password && (
-              <p className="mt-1.5 text-xs font-bold text-red-600 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <p className="mt-1.5 text-sm font-bold text-red-600 flex items-center gap-1">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{fieldErrors.password}</span>
               </p>
             )}

@@ -143,6 +143,25 @@ export function ResourceIcon({
         </svg>
       );
 
+    case "artificial_limb":
+      // Heart / medical support icon for prosthetic & artificial limbs
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M12 21s-6.5-4.35-9-8.5C1.2 9.4 2.8 5.5 6.5 5.5c2.1 0 3.8 1.2 5.5 3 1.7-1.8 3.4-3 5.5-3 3.7 0 5.3 3.9 3.5 7-2.5 4.15-9 8.5-9 8.5z" />
+          <path d="M12 9.5v5" />
+          <path d="M9.5 12h5" />
+        </svg>
+      );
+
     case "sewing_machine":
     default:
       // Gear / cog icon as shown in ui.jpeg fourth-row left card

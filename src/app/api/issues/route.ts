@@ -133,12 +133,13 @@ export async function POST(req: Request) {
         },
       });
 
-      // 4. Notify beneficiary (SMS + in-app alert)
+      // 4. Notify beneficiary (in-app alert)
       await tx.notification.create({
         data: {
           user_id: requestRecord.beneficiary_id,
-          title: `معاون آلہ جاری کر دیا گیا (SMS الرٹ: ${requestRecord.beneficiary.phone_number})`,
-          message: `آپ کے لیے ${issueQty} عدد ${requestRecord.resource.resource_name} جاری کر دیا گیا ہے۔ براہ کرم اپنا اصل شناختی کارڈ دکھا کر ضلعی دفتر سماجی بہبود سے وصول کریں۔`,
+          title: `معاون آلہ جاری کر دیا گیا: ${requestRecord.resource.resource_name}`,
+          message: `محترم ${requestRecord.beneficiary.name}، آپ کے لیے ${issueQty} عدد ${requestRecord.resource.resource_name} جاری کر دیا گیا ہے۔ براہ کرم اپنا اصل شناختی کارڈ دکھا کر ضلعی دفتر سماجی بہبود سے وصول کریں۔`,
+          is_read: false,
         },
       });
 
@@ -149,6 +150,7 @@ export async function POST(req: Request) {
             user_id: createdIssue.donation.donor_id,
             title: "آپ کے عطیے سے مستحق فرد کو آلہ جاری کیا گیا",
             message: `آپ کے عطیے سے ${issueQty} عدد ${requestRecord.resource.resource_name} مستحق فرد (${requestRecord.beneficiary.name}) کو جاری کر دیا گیا ہے۔`,
+            is_read: false,
           },
         });
       }

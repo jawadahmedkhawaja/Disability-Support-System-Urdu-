@@ -36,6 +36,7 @@ export async function PATCH(
 
     const existing = await prisma.beneficiaryVerification.findUnique({
       where: { verification_id: verificationId },
+      include: { beneficiary: true },
     });
 
     if (!existing) {
@@ -44,6 +45,18 @@ export async function PATCH(
         { status: 404 }
       );
     }
+
+    const beneficiaryName = existing.beneficiary.name;
+
+    const notifTitle =
+      status === "approved"
+        ? "آپ کے معذوری سرٹیفکیٹ اور دستاویزات کی تصدیق منظور کر لی گئی ہے"
+        : "آپ کی دستاویزات کی تصدیق مسترد کر دی گئی ہے";
+
+    const notifMessage =
+      status === "approved"
+        ? `محترم ${beneficiaryName}، آپ کی جمع کردہ دستاویزات اور معذوری سرٹیفکیٹ کی تصدیق ایڈمنسٹریٹر کی جانب سے منظور کر لی گئی ہے۔ اب آپ معاون آلات کے لیے درخواست جمع کروا سکتے ہیں۔`
+        : `محترم ${beneficiaryName}، آپ کی دستاویزات کی تصدیق مسترد کر دی گئی ہے۔ وجہ: ${notes}۔ براہ کرم واضح تصاویر دوبارہ اپ لوڈ کریں۔`;
 
     const updated = await prisma.$transaction(async (tx) => {
       const ver = await tx.beneficiaryVerification.update({
@@ -64,14 +77,9 @@ export async function PATCH(
       await tx.notification.create({
         data: {
           user_id: existing.beneficiary_id,
-          title:
-            status === "approved"
-              ? "آپ کے اکاؤنٹ اور معذوری سرٹیفکیٹ کی تصدیق ہو گئی ہے"
-              : "معذوری کی تصدیق مسترد کر دی گئی",
-          message:
-            status === "approved"
-              ? "آپ کی دستاویزات کی تصدیق مکمل ہو چکی ہے۔ اب آپ معاون آلات کے لیے درخواست دے سکتے ہیں۔"
-              : `آپ کی تصدیقی درخواست مسترد کر دی گئی ہے۔ وجہ: ${notes}`,
+          title: notifTitle,
+          message: notifMessage,
+          is_read: false,
         },
       });
 

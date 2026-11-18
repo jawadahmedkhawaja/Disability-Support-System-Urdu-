@@ -22,23 +22,48 @@
   --font-urdu-heading: 'Jameel Noori Nastaleeq', 'Jameel-Noori', 'Jameel Noori Nastaleeq Kasheeda', 'Gulzar', 'Noto Nastaliq Urdu', serif;
 }
 
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 17px;
+  }
+}
+
 html,
 body {
   direction: rtl;
   text-align: right;
   font-family: var(--font-urdu);
-  background-color: #f0f6f2;
+  font-size: 1.125rem;
   color: #111827;
-  line-height: 1.95;
+  line-height: 1.9;
   word-spacing: 1px;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: transparent;
 }
 
 html.dark,
 html.dark body {
-  background-color: #0b1610;
   color: #ecfdf5;
+  background-color: transparent;
+}
+
+html.dark .site-bg-overlay {
+  background-color: rgba(8, 20, 13, 0.65) !important;
+}
+
+/* Keep outer page wrappers transparent so the fixed background image shows clearly */
+.bg-\[\#f4f8f5\],
+.bg-\[\#eef5f0\],
+.bg-gradient-to-b.from-\[\#eef5f0\].to-white,
+html.dark .bg-\[\#f4f8f5\],
+html.dark .bg-\[\#eef5f0\],
+html.dark .bg-gradient-to-b.from-\[\#eef5f0\].to-white {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 button,
@@ -85,23 +110,8 @@ html.dark .skeleton-shimmer {
 }
 
 /* Dark Mode Theme Overrides across Portal Surfaces */
-html.dark .bg-\[\#f4f8f5\],
-html.dark .bg-\[\#eef5f0\] {
-  background-color: #0b1610 !important;
-}
-
-html.dark .from-\[\#eef5f0\] {
-  --tw-gradient-from: #0b1610 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgb(11 22 16 / 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
-}
-
-html.dark .to-white {
-  --tw-gradient-to: #0f1f16 var(--tw-gradient-to-position) !important;
-}
-
 html.dark .bg-white {
-  background-color: #13251b !important;
+  background-color: rgba(19, 37, 27, 0.88) !important;
   color: #ecfdf5;
 }
 
@@ -109,17 +119,17 @@ html.dark .bg-\[\#f1f9f4\],
 html.dark .bg-\[\#eaf5ee\],
 html.dark .bg-\[\#f8fbf9\],
 html.dark .bg-\[\#f4fbf7\] {
-  background-color: #172e21 !important;
+  background-color: rgba(23, 46, 33, 0.75) !important;
 }
 
 html.dark .bg-\[\#fcfbe9\] {
-  background-color: #252213 !important;
+  background-color: rgba(37, 34, 19, 0.82) !important;
   color: #fef9c3;
 }
 
 html.dark .bg-gray-50,
 html.dark .bg-gray-100 {
-  background-color: #182c20 !important;
+  background-color: rgba(24, 44, 32, 0.85) !important;
 }
 
 html.dark .border-\[\#cfe8d6\],

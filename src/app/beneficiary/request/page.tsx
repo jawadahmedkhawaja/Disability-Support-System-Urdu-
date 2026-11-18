@@ -133,7 +133,7 @@ function ResourceRequestContent() {
             ) : (
               <XCircle className="w-6 h-6 shrink-0 text-red-200" />
             )}
-            <p className="text-sm font-bold">{toast.text}</p>
+            <p className="text-base font-bold">{toast.text}</p>
           </div>
         </div>
       )}
@@ -142,7 +142,7 @@ function ResourceRequestContent() {
         <div className="flex items-center justify-between">
           <Link
             href="/beneficiary"
-            className="inline-flex items-center gap-2 bg-white hover:bg-[#f1f9f4] text-[#1e462b] border-2 border-[#cfe8d6] px-5 py-2.5 rounded-2xl text-sm font-bold shadow-sm transition"
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#f1f9f4] text-[#1e462b] border-2 border-[#cfe8d6] px-5 py-2.5 rounded-2xl text-base font-bold shadow-sm transition"
           >
             <ArrowRight className="w-4 h-4" />
             <span>واپس دستیاب سامان اور ڈیش بورڈ پر جائیں</span>
@@ -157,14 +157,14 @@ function ResourceRequestContent() {
                 <h4 className="font-bold text-gray-900 text-lg">
                   آپ کے اکاؤنٹ کی تصدیق ابھی باقی ہے
                 </h4>
-                <p className="text-sm text-gray-700">
+                <p className="text-base text-gray-700">
                   درخواست جمع کروانے سے قبل ڈیش بورڈ پر جا کر اپنے معذوری سرٹیفکیٹ اور شناختی کارڈ کی تصاویر اپ لوڈ کر کے ایڈمن سے تصدیق مکمل کروائیں۔
                 </p>
               </div>
             </div>
             <Link
               href="/beneficiary"
-              className="shrink-0 bg-[#2d5f3e] text-white px-5 py-2.5 rounded-xl text-sm font-bold"
+              className="shrink-0 bg-[#2d5f3e] text-white px-5 py-2.5 rounded-xl text-base font-bold"
             >
               تصاویر اپ لوڈ کریں
             </Link>
@@ -182,10 +182,10 @@ function ResourceRequestContent() {
                 />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#2d5f3e] bg-white px-3 py-0.5 rounded-full border border-[#cfe8d6]">
+                <span className="text-sm font-bold text-[#2d5f3e] bg-white px-3 py-0.5 rounded-full border border-[#cfe8d6]">
                   منتخب کردہ معاون آلہ
                 </span>
-                <h2 className="text-3xl font-bold text-[#1e462b] nastaliq-heading mt-1">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading mt-1">
                   {selectedResource.resource_name}
                 </h2>
               </div>
@@ -211,7 +211,7 @@ function ResourceRequestContent() {
         <section className="bg-white border-2 border-[#cfe8d6] rounded-3xl p-6 sm:p-8 shadow-lg">
           <div className="flex items-center gap-2.5 mb-6 border-b border-gray-100 pb-4">
             <Send className="w-6 h-6 text-[#2d5f3e]" />
-            <h3 className="text-2xl font-bold text-[#1e462b] nastaliq-heading">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#1e462b] nastaliq-heading">
               معاون آلے کے حصول کی درخواست جمع کروائیں
             </h3>
           </div>
@@ -260,7 +260,7 @@ function ResourceRequestContent() {
                 required
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="اپنا ضلع (مظفرآباد، میرپور، راولاکوٹ، باغ، کوٹلی وغیرہ) اور ضرورت کی تفصیل درج کریں..."
+                placeholder=" ضروری تفصیل درج کریں..."
                 className="w-full bg-[#f8fbf9] rounded-2xl border-2 border-[#cfe8d6] px-4 py-3 text-base focus:bg-white focus:border-[#2d5f3e] focus:outline-none"
               />
             </div>
