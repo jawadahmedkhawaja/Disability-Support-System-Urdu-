@@ -171,12 +171,7 @@ export default function BeneficiaryDashboardPage() {
         setSubmittingVer(false);
         return;
       }
-      setUploadedImages([]);
-      showMessage(
-        "success",
-        "آپ کی دستاویزات کی تصاویر ایڈمنسٹریٹر کو معائنے اور تصدیق کے لیے بھجوا دی گئی ہیں!"
-      );
-      loadData();
+      router.push("/beneficiary/verification");
     } catch {
       showMessage("error", "تصاویر اپ لوڈ کرنے میں خرابی پیش آئی۔");
     } finally {
