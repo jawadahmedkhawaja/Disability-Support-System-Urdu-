@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   LogIn,
   Lock,
@@ -11,16 +11,21 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  ShieldCheck,
+  ClipboardCheck,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import { getPostAuthDestination } from "@/lib/authRedirect";
 
 interface LoginErrors {
   username?: string;
   password?: string;
 }
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedPath = searchParams.get("next");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,13 +40,13 @@ export default function LoginPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.user) {
-          if (data.user.role === "admin") router.replace("/admin");
-          else if (data.user.role === "donor") router.replace("/donate");
-          else router.replace("/beneficiary");
+          router.replace(
+            getPostAuthDestination(data.user.role, requestedPath)
+          );
         }
       })
       .catch(() => {});
-  }, [router]);
+  }, [router, requestedPath]);
 
   const validateUsername = (val: string): string | undefined => {
     const trimmed = val.trim();
@@ -89,13 +94,7 @@ export default function LoginPage() {
         return;
       }
 
-      if (data.user.role === "admin") {
-        router.push("/admin");
-      } else if (data.user.role === "donor") {
-        router.push("/donate");
-      } else {
-        router.push("/beneficiary");
-      }
+      router.push(getPostAuthDestination(data.user.role, requestedPath));
       router.refresh();
     } catch {
       setError("سرور سے رابطہ ممکن نہیں ہو سکا۔");
@@ -114,25 +113,75 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-[#cfe8d6] p-6 sm:p-8">
-        <div className="flex justify-end mb-2">
-          <ThemeToggle variant="surface" />
-        </div>
-        <div className="text-center mb-5">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
-            اکاؤنٹ میں لاگ ان کریں
-          </h1>
-        </div>
-
-        {error && (
-          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-base font-bold flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
-            <span>{error}</span>
+    <div className="min-h-screen flex items-center justify-center p-4 py-8">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-white/70 bg-white/95 shadow-2xl backdrop-blur-md lg:grid-cols-[0.85fr_1.15fr]">
+        <aside className="bg-gradient-to-br from-[#163520] via-[#1e462b] to-[#2d5f3e] p-6 text-white sm:p-8 lg:flex lg:min-h-[640px] lg:flex-col lg:justify-between lg:p-10">
+          <div className="flex items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ajk-logo.png"
+              alt="حکومت آزاد جموں و کشمیر لوگو"
+              className="h-14 w-14 rounded-full border-2 border-[#d4c34a] bg-white p-1 object-contain"
+            />
+            <div>
+              <p className="text-sm font-bold text-emerald-100">
+                حکومت آزاد جموں و کشمیر
+              </p>
+              <p className="text-base font-bold nastaliq-heading">
+                محکمہ سماجی بہبود
+              </p>
+            </div>
           </div>
-        )}
+          <div className="mt-7 lg:mt-0">
+            <p className="text-sm font-bold tracking-wide text-[#e9df94]">
+              عوامی خدمت پورٹل
+            </p>
+            <h2 className="mt-2 text-2xl font-bold leading-relaxed nastaliq-heading sm:text-3xl">
+              معاون آلات کی درخواست کے لیے محفوظ لاگ ان
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-emerald-50/90">
+              اپنے اکاؤنٹ میں داخل ہوں اور اپنی درخواست یا دستاویزات کا عمل جاری رکھیں۔
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
+              <ClipboardCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
+              <span className="text-sm font-bold">درخواست کی محفوظ تکمیل</span>
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
+              <span className="text-sm font-bold">شناخت اور اہلیت کی تصدیق</span>
+            </div>
+          </div>
+        </aside>
+        <section className="p-6 sm:p-10">
+          <div className="flex justify-end mb-2">
+            <ThemeToggle variant="surface" />
+          </div>
+          <div className="text-center mb-5">
+            <p className="mb-1 text-sm font-bold text-[#2d5f3e]">
+              ضلع نیلم — آن لائن درخواستیں
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
+              اکاؤنٹ میں لاگ ان کریں
+            </h1>
+          </div>
 
-        <form onSubmit={handleLogin} noValidate className="space-y-5">
+          {getPostAuthDestination("beneficiary", requestedPath) !==
+            "/beneficiary" && (
+            <div className="mb-5 rounded-2xl border border-[#b8dcc6] bg-[#f1f9f4] px-4 py-3 text-center text-sm font-bold text-[#1e462b]">
+              لاگ ان کے بعد منتخب معاون آلے کا درخواست فارم کھل جائے گا۔
+            </div>
+          )}
+
+          {error && (
+            <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-base font-bold flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} noValidate className="space-y-5">
           <div>
             <label className="block text-base font-bold text-gray-800 mb-1.5">
               یوزر نیم (Username) <span className="text-red-600">*</span>
@@ -248,13 +297,17 @@ export default function LoginPage() {
             <LogIn className="w-5 h-5" />
             <span>{loading ? "تصدیق ہو رہی ہے..." : "لاگ ان کریں"}</span>
           </button>
-        </form>
+          </form>
 
-        <div className="mt-6 pt-5 border-t border-gray-100 text-center space-y-2">
+          <div className="mt-6 pt-5 border-t border-gray-100 text-center space-y-2">
           <p className="text-base text-gray-700">
             اکاؤنٹ موجود نہیں ہے؟{" "}
             <Link
-              href="/signup"
+              href={
+                requestedPath
+                  ? `/signup?next=${encodeURIComponent(requestedPath)}`
+                  : "/signup"
+              }
               className="text-[#2d5f3e] font-bold hover:underline"
             >
               نیا اکاؤنٹ بنائیں (سائن اپ)
@@ -268,8 +321,17 @@ export default function LoginPage() {
               واپس مرکزی صفحہ پر جائیں
             </Link>
           </p>
-        </div>
+          </div>
+        </section>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <LoginContent />
+    </Suspense>
   );
 }
