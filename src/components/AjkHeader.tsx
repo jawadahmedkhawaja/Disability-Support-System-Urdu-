@@ -9,6 +9,7 @@ import {
   LogOut,
   ShieldCheck,
   CheckCircle2,
+  FileCheck2,
   Send,
   X,
 } from "lucide-react";
@@ -167,6 +168,17 @@ export function AjkHeader({
                 <span>ڈیش بورڈ</span>
               </Link>
             )}
+
+            {user?.role === "beneficiary" &&
+              pathname !== "/beneficiary/verification" && (
+                <Link
+                  href="/beneficiary/verification"
+                  className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white h-10 px-3.5 rounded-xl text-sm font-bold transition border border-white/25"
+                >
+                  <FileCheck2 className="w-4 h-4 shrink-0" />
+                  <span>تصدیق کی صورتحال</span>
+                </Link>
+              )}
 
             {user?.role === "beneficiary" && pathname !== "/beneficiary/request" && (
               <Link
