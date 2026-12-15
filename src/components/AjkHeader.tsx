@@ -128,7 +128,7 @@ export function AjkHeader({
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 object-contain border-2 border-[#d4c34a] shadow-md shrink-0"
             />
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold nastaliq-heading text-white leading-snug text-center lg:text-right">
-              حکومت آزاد جموں و کشمیر — محکمہ سماجی بہبود و ترقی خواتین
+              حکومت آزاد جموں و کشمیر
             </h1>
           </div>
 
