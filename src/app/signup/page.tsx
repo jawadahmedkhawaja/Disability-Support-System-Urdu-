@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   UserPlus,
   Lock,
@@ -14,8 +14,11 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  ShieldCheck,
+  ClipboardCheck,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import { getPostAuthDestination } from "@/lib/authRedirect";
 
 interface SignupErrors {
   regUsername?: string;
@@ -25,8 +28,10 @@ interface SignupErrors {
   confirmPassword?: string;
 }
 
-export default function SignupPage() {
+function SignupContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedPath = searchParams.get("next");
   const [role, setRole] = useState<"beneficiary" | "donor">("beneficiary");
   const [name, setName] = useState("");
   const [regUsername, setRegUsername] = useState("");
@@ -46,13 +51,13 @@ export default function SignupPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.user) {
-          if (data.user.role === "admin") router.replace("/admin");
-          else if (data.user.role === "donor") router.replace("/donate");
-          else router.replace("/beneficiary");
+          router.replace(
+            getPostAuthDestination(data.user.role, requestedPath)
+          );
         }
       })
       .catch(() => {});
-  }, [router]);
+  }, [router, requestedPath]);
 
   const validateRegUsername = (val: string): string | undefined => {
     const trimmed = val.trim();
@@ -170,11 +175,7 @@ export default function SignupPage() {
         return;
       }
 
-      if (data.user.role === "donor") {
-        router.push("/donate");
-      } else {
-        router.push("/beneficiary");
-      }
+      router.push(getPostAuthDestination(data.user.role, requestedPath));
       router.refresh();
     } catch {
       setError("رجسٹریشن کے دوران خرابی پیش آئی۔");
@@ -193,25 +194,75 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#eef5f0] flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-[#cfe8d6] p-6 sm:p-8">
-        <div className="flex justify-end mb-2">
-          <ThemeToggle variant="surface" />
-        </div>
-        <div className="text-center mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
-            نیا اکاؤنٹ بنائیں (سائن اپ)
-          </h1>
-        </div>
+    <div className="min-h-screen flex items-center justify-center p-4 py-8">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-white/70 bg-white/95 shadow-2xl backdrop-blur-md lg:grid-cols-[0.8fr_1.2fr]">
+        <aside className="bg-gradient-to-br from-[#163520] via-[#1e462b] to-[#2d5f3e] p-6 text-white sm:p-8 lg:flex lg:min-h-[760px] lg:flex-col lg:justify-between lg:p-10">
+          <div className="flex items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ajk-logo.png"
+              alt="حکومت آزاد جموں و کشمیر لوگو"
+              className="h-14 w-14 rounded-full border-2 border-[#d4c34a] bg-white p-1 object-contain"
+            />
+            <div>
+              <p className="text-sm font-bold text-emerald-100">
+                حکومت آزاد جموں و کشمیر
+              </p>
+              <p className="text-base font-bold nastaliq-heading">
+                محکمہ سماجی بہبود
+              </p>
+            </div>
+          </div>
+          <div className="mt-7 lg:mt-0">
+            <p className="text-sm font-bold tracking-wide text-[#e9df94]">
+              نئے صارفین کے لیے
+            </p>
+            <h2 className="mt-2 text-2xl font-bold leading-relaxed nastaliq-heading sm:text-3xl">
+              درخواست اور سہولتوں تک رسائی کے لیے اکاؤنٹ بنائیں
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-emerald-50/90">
+              مستحق فرد کے طور پر رجسٹر ہو کر معاون آلات کی درخواست اور تصدیقی عمل مکمل کریں۔
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
+              <ClipboardCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
+              <span className="text-sm font-bold">درخواست کا ریکارڈ ایک جگہ</span>
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
+              <span className="text-sm font-bold">دستاویزات کی تصدیق کا عمل</span>
+            </div>
+          </div>
+        </aside>
+        <section className="p-6 sm:p-10">
+          <div className="flex justify-end mb-2">
+            <ThemeToggle variant="surface" />
+          </div>
+          <div className="text-center mb-4">
+            <p className="mb-1 text-sm font-bold text-[#2d5f3e]">
+              ضلع نیلم — آن لائن درخواستیں
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1e462b] nastaliq-heading">
+              نیا اکاؤنٹ بنائیں (سائن اپ)
+            </h1>
+          </div>
 
-        {error && (
+          {getPostAuthDestination("beneficiary", requestedPath) !==
+            "/beneficiary" && (
+            <div className="mb-5 rounded-2xl border border-[#b8dcc6] bg-[#f1f9f4] px-4 py-3 text-center text-sm font-bold text-[#1e462b]">
+              اکاؤنٹ بننے کے بعد منتخب معاون آلے کا درخواست فارم کھل جائے گا۔
+            </div>
+          )}
+
+          {error && (
           <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border-r-4 border-red-600 text-red-800 text-base font-bold flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleRegister} noValidate className="space-y-4">
+          <form onSubmit={handleRegister} noValidate className="space-y-4">
           <div>
             <label className="block text-base font-bold text-gray-800 mb-2">
               آپ کی حیثیت <span className="text-red-600">*</span>
@@ -482,13 +533,17 @@ export default function SignupPage() {
             <UserPlus className="w-5 h-5" />
             <span>{loading ? "اکاؤنٹ بنایا جا رہا ہے..." : "سائن اپ کریں"}</span>
           </button>
-        </form>
+          </form>
 
-        <div className="mt-5 pt-4 border-t border-gray-100 text-center space-y-2">
+          <div className="mt-5 pt-4 border-t border-gray-100 text-center space-y-2">
           <p className="text-base text-gray-700">
             پہلے سے اکاؤنٹ موجود ہے؟{" "}
             <Link
-              href="/login"
+              href={
+                requestedPath
+                  ? `/login?next=${encodeURIComponent(requestedPath)}`
+                  : "/login"
+              }
               className="text-[#2d5f3e] font-bold hover:underline"
             >
               لاگ ان کریں
@@ -502,8 +557,17 @@ export default function SignupPage() {
               واپس مرکزی صفحہ پر جائیں
             </Link>
           </p>
-        </div>
+          </div>
+        </section>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <SignupContent />
+    </Suspense>
   );
 }

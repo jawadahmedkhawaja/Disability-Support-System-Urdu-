@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ResourceIcon } from "./ResourceIcons";
 import { LogIn, UserPlus, X } from "lucide-react";
@@ -10,60 +10,53 @@ interface PublicResourceItem {
   resource_id: number;
   resource_name: string;
   resource_type: string;
+  quantity_available: number;
 }
-
-const PUBLIC_RESOURCES: PublicResourceItem[] = [
-  {
-    resource_id: 1,
-    resource_name: "الیکٹرک وہیل چیئر",
-    resource_type: "electric_wheelchair",
-  },
-  {
-    resource_id: 2,
-    resource_name: "ٹرائی سائیکل",
-    resource_type: "tricycle",
-  },
-  {
-    resource_id: 3,
-    resource_name: "وہیل چیئر",
-    resource_type: "wheelchair",
-  },
-  {
-    resource_id: 4,
-    resource_name: "واکر",
-    resource_type: "walker",
-  },
-  {
-    resource_id: 5,
-    resource_name: "بیساکھی",
-    resource_type: "crutches",
-  },
-  {
-    resource_id: 6,
-    resource_name: "سماعت کا آلہ",
-    resource_type: "listening_device",
-  },
-  {
-    resource_id: 7,
-    resource_name: "سفید چھڑی",
-    resource_type: "white_stick",
-  },
-  {
-    resource_id: 8,
-    resource_name: "سلائی مشین",
-    resource_type: "sewing_machine",
-  },
-  {
-    resource_id: 9,
-    resource_name: "مصنوعی اعضاء",
-    resource_type: "artificial_limb",
-  },
-];
 
 export function PublicLandingPage() {
   const router = useRouter();
+  const [resources, setResources] = useState<PublicResourceItem[]>([]);
+  const [resourcesLoading, setResourcesLoading] = useState(true);
+  const [resourcesError, setResourcesError] = useState("");
   const [selectedResource, setSelectedResource] =
     useState<PublicResourceItem | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/dashboard", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error("Resource list request failed");
+        }
+        return (await response.json()) as {
+          resources?: PublicResourceItem[];
+        };
+      })
+      .then((data) => {
+        if (!Array.isArray(data.resources)) {
+          throw new Error("Resource list response was invalid");
+        }
+        if (active) setResources(data.resources);
+      })
+      .catch(() => {
+        if (active) {
+          setResourcesError(
+            "دستیاب معاون آلات کی فہرست لوڈ نہیں ہو سکی۔ براہ کرم صفحہ دوبارہ کھولیں۔"
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setResourcesLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const getApplicationPath = (resourceId: number) =>
+    `/beneficiary/request?resource_id=${resourceId}`;
 
   return (
     <div className="min-h-screen bg-[#f4f8f5] pb-16">
@@ -95,6 +88,9 @@ export function PublicLandingPage() {
 
           {/* 3. Left: Theme Switcher */}
           <div className="flex items-center justify-center lg:justify-end gap-2 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-bold text-white">
+              سرکاری عوامی خدمت پورٹل
+            </span>
             <ThemeToggle variant="header" />
           </div>
         </div>
@@ -102,6 +98,41 @@ export function PublicLandingPage() {
 
       {/* Main Content Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
+        <section className="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#eaf5ee] sm:flex">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/disability-support-icon.png"
+                  alt=""
+                  className="h-10 w-10 object-contain"
+                />
+              </div>
+              <div>
+                <p className="mb-1 text-sm font-bold tracking-wide text-[#2d5f3e]">
+                  سماجی بہبود — ضلع نیلم
+                </p>
+                <h2 className="text-2xl font-bold text-[#1e462b] nastaliq-heading sm:text-3xl">
+                  معاون آلے کے لیے درخواست
+                </h2>
+                <p className="mt-1 text-base text-gray-700">
+                  اپنی ضرورت کا آلہ منتخب کریں، پھر اکاؤنٹ میں داخل ہو کر درخواست مکمل کریں۔
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-[#dce9df] bg-[#f8fbf9] px-4 py-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2d5f3e] text-sm font-bold text-white">
+                ۱
+              </span>
+              <div>
+                <p className="font-bold text-gray-800">درخواست کا آغاز</p>
+                <p className="text-sm text-gray-600">منتخب کریں اور آگے بڑھیں</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Mint-Green Available Resources Box */}
         <section className="bg-[#eaf5ee] border border-[#cfe8d6] rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="text-center mb-6">
@@ -113,13 +144,37 @@ export function PublicLandingPage() {
           </div>
 
           {/* 3-Column Resource Cards Grid (3 item boxes in one row) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {PUBLIC_RESOURCES.map((item) => (
+          {resourcesError && (
+            <p
+              role="alert"
+              className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-center font-bold text-red-800"
+            >
+              {resourcesError}
+            </p>
+          )}
+
+          {resourcesLoading ? (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" aria-label="معاون آلات لوڈ ہو رہے ہیں">
+              {Array.from({ length: 6 }, (_, index) => (
+                <div
+                  key={index}
+                  className="h-40 animate-pulse rounded-2xl border border-[#dce9df] bg-white/80"
+                />
+              ))}
+            </div>
+          ) : resources.length === 0 && !resourcesError ? (
+            <p className="rounded-2xl border border-[#dce9df] bg-white px-4 py-8 text-center font-bold text-gray-700">
+              فی الحال کوئی معاون آلہ درج نہیں ہے۔
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+            {resources.map((item) => (
               <button
                 key={item.resource_id}
                 type="button"
                 onClick={() => setSelectedResource(item)}
-                className="bg-white hover:bg-[#f8fcf9] rounded-2xl p-6 shadow-sm hover:shadow-md border border-white hover:border-[#2d5f3e] transition-all flex flex-col items-center justify-center text-center gap-3 cursor-pointer group"
+                className="bg-white hover:bg-[#f8fcf9] rounded-2xl p-6 shadow-sm hover:shadow-md border border-white hover:border-[#2d5f3e] transition-all flex flex-col items-center justify-center text-center gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2d5f3e]/30"
+                aria-label={`${item.resource_name} کے لیے درخواست شروع کریں`}
               >
                 <div className="w-14 h-14 rounded-2xl bg-[#f1f9f4] flex items-center justify-center group-hover:scale-110 transition-transform">
                   <ResourceIcon
@@ -130,9 +185,16 @@ export function PublicLandingPage() {
                 <span className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-[#1e462b] nastaliq-heading">
                   {item.resource_name}
                 </span>
+                <span className="text-sm font-bold text-[#2d5f3e]">
+                  درخواست کے لیے منتخب کریں
+                </span>
+                <span className="rounded-full bg-[#f1f9f4] px-3 py-1 text-xs font-bold text-gray-700">
+                  دستیاب تعداد: {item.quantity_available}
+                </span>
               </button>
             ))}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Cream/Yellow Eligibility Terms Box */}
@@ -206,13 +268,19 @@ export function PublicLandingPage() {
             </h3>
 
             <p className="text-gray-700 text-base mb-6 leading-relaxed">
-              اس سہولت کے حصول یا درخواست جمع کروانے کے لیے براہ کرم اپنے اکاؤنٹ میں لاگ ان کریں یا نیا اکاؤنٹ بنائیں۔
+              اس آلے کے لیے درخواست مکمل کرنے کی خاطر اپنے اکاؤنٹ میں لاگ ان کریں یا نیا اکاؤنٹ بنائیں۔ منتخب آلہ درخواست فارم میں برقرار رہے گا۔
             </p>
 
             <div className="space-y-3">
               <button
                 type="button"
-                onClick={() => router.push("/login")}
+                onClick={() =>
+                  router.push(
+                    `/login?next=${encodeURIComponent(
+                      getApplicationPath(selectedResource.resource_id)
+                    )}`
+                  )
+                }
                 className="w-full bg-[#2d5f3e] hover:bg-[#1e462b] text-white font-bold py-3.5 px-6 rounded-2xl text-lg shadow-md transition flex items-center justify-center gap-2"
               >
                 <LogIn className="w-5 h-5" />
@@ -221,7 +289,13 @@ export function PublicLandingPage() {
 
               <button
                 type="button"
-                onClick={() => router.push("/signup")}
+                onClick={() =>
+                  router.push(
+                    `/signup?next=${encodeURIComponent(
+                      getApplicationPath(selectedResource.resource_id)
+                    )}`
+                  )
+                }
                 className="w-full bg-[#f1f9f4] hover:bg-[#e1f2e7] text-[#1e462b] border-2 border-[#2d5f3e] font-bold py-3.5 px-6 rounded-2xl text-lg transition flex items-center justify-center gap-2"
               >
                 <UserPlus className="w-5 h-5 text-[#2d5f3e]" />
