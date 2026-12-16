@@ -98,41 +98,7 @@ export function PublicLandingPage() {
 
       {/* Main Content Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-8 mt-5 space-y-6">
-        <section className="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur-sm sm:p-7">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#eaf5ee] sm:flex">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/disability-support-icon.png"
-                  alt=""
-                  className="h-10 w-10 object-contain"
-                />
-              </div>
-              <div>
-                <p className="mb-1 text-sm font-bold tracking-wide text-[#2d5f3e]">
-                  سماجی بہبود — ضلع نیلم
-                </p>
-                <h2 className="text-2xl font-bold text-[#1e462b] nastaliq-heading sm:text-3xl">
-                  معاون آلے کے لیے درخواست
-                </h2>
-                <p className="mt-1 text-base text-gray-700">
-                  اپنی ضرورت کا آلہ منتخب کریں، پھر اکاؤنٹ میں داخل ہو کر درخواست مکمل کریں۔
-                </p>
-              </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-[#dce9df] bg-[#f8fbf9] px-4 py-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2d5f3e] text-sm font-bold text-white">
-                ۱
-              </span>
-              <div>
-                <p className="font-bold text-gray-800">درخواست کا آغاز</p>
-                <p className="text-sm text-gray-600">منتخب کریں اور آگے بڑھیں</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        
         {/* Mint-Green Available Resources Box */}
         <section className="bg-[#eaf5ee] border border-[#cfe8d6] rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="text-center mb-6">

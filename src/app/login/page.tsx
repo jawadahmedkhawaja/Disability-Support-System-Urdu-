@@ -132,27 +132,6 @@ function LoginContent() {
               </p>
             </div>
           </div>
-          <div className="mt-7 lg:mt-0">
-            <p className="text-sm font-bold tracking-wide text-[#e9df94]">
-              عوامی خدمت پورٹل
-            </p>
-            <h2 className="mt-2 text-2xl font-bold leading-relaxed nastaliq-heading sm:text-3xl">
-              معاون آلات کی درخواست کے لیے محفوظ لاگ ان
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-emerald-50/90">
-              اپنے اکاؤنٹ میں داخل ہوں اور اپنی درخواست یا دستاویزات کا عمل جاری رکھیں۔
-            </p>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
-              <ClipboardCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
-              <span className="text-sm font-bold">درخواست کی محفوظ تکمیل</span>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[#e9df94]" />
-              <span className="text-sm font-bold">شناخت اور اہلیت کی تصدیق</span>
-            </div>
-          </div>
         </aside>
         <section className="p-6 sm:p-10">
           <div className="flex justify-end mb-2">
