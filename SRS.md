@@ -290,61 +290,93 @@ flowchart LR
 The Level-1 DFD decomposes Process `0.0` into six functional processes (`P1` through `P6`) interacting with the seven persistent SQLite data stores (`D1` through `D7`).
 
 ```mermaid
-flowchart TB
-    B["Beneficiary"]
-    D["Donor"]
-    A["Administrator"]
 
-    P1(("P1: Auth & Session Manager"))
-    P2(("P2: Beneficiary Verification"))
-    P3(("P3: Request & Stock Allocation"))
-    P4(("P4: Donation & Procurement"))
-    P5(("P5: Return & Catalog Manager"))
-    P6(("P6: Notification Engine"))
+classDiagram
+    class User {
+        +user_id
+        +username
+        +email
+        +password
+        +role
+        +login()
+        +logout()
+    }
 
-    D1[("D1: Users")]
-    D2[("D2: Resources")]
-    D3[("D3: BeneficiaryVerifications")]
-    D4[("D4: ResourceRequests")]
-    D5[("D5: Donations")]
-    D6[("D6: ResourceIssues")]
-    D7[("D7: Notifications")]
+    class Admin {
+        +verifyBeneficiary()
+        +reviewRequest()
+        +reviewDonation()
+        +issueResource()
+    }
 
-    B -- "Signup / Login Credentials" --> P1
-    D -- "Signup / Login Credentials" --> P1
-    A -- "Login Credentials" --> P1
-    P1 <--> D1
+    class Donor {
+        +donateResource()
+        +donateMoney()
+    }
 
-    B -- "Document Images (Cert & CNIC)" --> P2
-    P2 <--> D3
-    A -- "Approve / Reject + Notes" --> P2
-    P2 -- "Update is_verified" --> D1
-    P2 -- "Trigger Alert" --> P6
+    class Beneficiary {
+        +uploadDocuments()
+        +requestResource()
+        +viewRequests()
+    }
 
-    B -- "Device Request" --> P3
-    P3 -- "Check is_verified" --> D1
-    P3 <--> D4
-    A -- "Approve / Reject / Issue Item" --> P3
-    P3 <--> D2
-    P3 -- "Link Donation" --> D5
-    P3 -- "Save Issue Record" --> D6
-    P3 -- "Trigger Alert" --> P6
+    class Resource {
+        +resource_id
+        +resource_name
+        +quantity
+        +updateStock()
+    }
 
-    D -- "Donation Pledge" --> P4
-    P4 <--> D5
-    A -- "Accept / Reject / Procure" --> P4
-    P4 -- "Increment Stock" --> D2
-    P4 -- "Trigger Alert" --> P6
+    class Donation {
+        +donation_id
+        +type
+        +amount
+        +quantity
+        +status
+    }
 
-    A -- "Log Return Condition / Adjust Stock" --> P5
-    P5 <--> D6
-    P5 <--> D2
-    P5 -- "Trigger Return Alert" --> P6
+    class BeneficiaryVerification {
+        +verification_id
+        +document_url
+        +status
+    }
 
-    P6 --> D7
-    D7 -- "Unread Banner & Drawer Alerts" --> B
-    D7 -- "Donation & Impact Alerts" --> D
-    D7 -- "Dashboard Sync" --> A
+    class ResourceRequest {
+        +request_id
+        +quantity
+        +status
+    }
+
+    class ResourceIssue {
+        +issue_id
+        +quantity
+        +return_status
+    }
+
+    class Notification {
+        +notification_id
+        +message
+        +is_read
+    }
+
+    User <|-- Admin
+    User <|-- Donor
+    User <|-- Beneficiary
+
+    User --> Notification
+    Donor --> Donation
+    Admin --> Donation : reviews
+    Donation --> Resource
+    Beneficiary --> BeneficiaryVerification
+    Admin --> BeneficiaryVerification : verifies
+    Beneficiary --> ResourceRequest
+    ResourceRequest --> Resource
+    Admin --> ResourceRequest : reviews
+    ResourceRequest --> ResourceIssue
+    Beneficiary --> ResourceIssue
+    ResourceIssue --> Resource
+    Admin --> ResourceIssue
+
 ```
 
 ---
@@ -355,88 +387,6 @@ The relational schema in `prisma/schema.prisma` consists of **7 normalized table
 
 ```mermaid
 erDiagram
-    USERS {
-        int user_id PK
-        string username UK
-        string name
-        string email UK
-        string password_hash
-        string role
-        string phone_number
-        boolean is_verified
-        datetime created_at
-    }
-
-    RESOURCES {
-        int resource_id PK
-        string resource_name
-        string resource_type
-        int quantity_available
-        datetime created_at
-    }
-
-    DONATIONS {
-        int donation_id PK
-        int donor_id FK
-        string donation_type
-        int resource_id FK
-        float amount
-        int quantity
-        string status
-        string notes
-        datetime donated_at
-        int reviewed_by FK
-        datetime reviewed_at
-    }
-
-    BENEFICIARY_VERIFICATIONS {
-        int verification_id PK
-        int beneficiary_id FK
-        string disability_details
-        string document_url
-        string status
-        string notes
-        int verified_by FK
-        datetime verified_at
-        datetime created_at
-    }
-
-    RESOURCE_REQUESTS {
-        int request_id PK
-        int beneficiary_id FK
-        int resource_id FK
-        int quantity
-        string status
-        string notes
-        datetime requested_at
-        int reviewed_by FK
-        datetime reviewed_at
-    }
-
-    RESOURCE_ISSUES {
-        int issue_id PK
-        int request_id FK
-        int resource_id FK
-        int donation_id FK
-        int beneficiary_id FK
-        int issued_by FK
-        int quantity
-        datetime issued_at
-        int returned_quantity
-        string return_condition
-        int return_recorded_by FK
-        datetime returned_at
-    }
-
-    NOTIFICATIONS {
-        int notification_id PK
-        int user_id FK
-        string title
-        string message
-        boolean is_read
-        datetime created_at
-    }
-
     USERS ||--o{ DONATIONS : "donor submits"
     USERS o|--o{ DONATIONS : "admin reviews"
     RESOURCES o|--o{ DONATIONS : "supplies stock"
@@ -482,6 +432,23 @@ classDiagram
         +getCurrentUser() User
     }
 
+    class Donation {
+        +int donation_id
+        +int donor_id
+        +string donation_type
+        +int resource_id
+        +float amount
+        +int quantity
+        +string status
+        +string notes
+        +DateTime donated_at
+        +int reviewed_by
+        +DateTime reviewed_at
+        +accept(adminId) void
+        +reject(adminId, reason) void
+        +procureStock(resourceId, qty) void
+    }
+
     class Admin {
         +verifyBeneficiary(verificationId, status, notes) void
         +reviewRequest(requestId, status, notes) void
@@ -516,22 +483,7 @@ classDiagram
         +hasSufficientStock(qty) boolean
     }
 
-    class Donation {
-        +int donation_id
-        +int donor_id
-        +string donation_type
-        +int resource_id
-        +float amount
-        +int quantity
-        +string status
-        +string notes
-        +DateTime donated_at
-        +int reviewed_by
-        +DateTime reviewed_at
-        +accept(adminId) void
-        +reject(adminId, reason) void
-        +procureStock(resourceId, qty) void
-    }
+    
 
     class BeneficiaryVerification {
         +int verification_id
